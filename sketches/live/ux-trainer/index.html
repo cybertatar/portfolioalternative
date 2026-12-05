@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>UX-тренажёр</title>
+    <style>:root{--tg-theme-bg-color:#1c1c1e;--tg-theme-secondary-bg-color:#111113;--tg-theme-section-bg-color:#1c1c1e;--tg-theme-text-color:#f2f2f7;--tg-theme-hint-color:#8e8e93;--tg-theme-subtitle-text-color:#98989f;--tg-theme-link-color:#64a8ff;--tg-theme-button-color:#3390ec;--tg-theme-button-text-color:#fff;--tg-theme-accent-text-color:#64a8ff;--tg-theme-section-separator-color:#2c2c2e;--tg-safe-area-inset-top:52px;--tg-content-safe-area-inset-top:44px;--tg-safe-area-inset-bottom:20px}html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}body{background:#111113;margin:0}html,body,*{scrollbar-width:none!important;-ms-overflow-style:none!important}html::-webkit-scrollbar{background:0 0!important;width:0!important;height:0!important;display:none!important}body::-webkit-scrollbar{background:0 0!important;width:0!important;height:0!important;display:none!important}::-webkit-scrollbar{background:0 0!important;width:0!important;height:0!important;display:none!important}.tg-chrome{z-index:9999;pointer-events:none;color:#fff;font-family:-apple-system,BlinkMacSystemFont,SF Pro Text,sans-serif;position:fixed;top:0;left:0;right:0}.tg-status{letter-spacing:-.02em;justify-content:space-between;align-items:center;height:50px;padding:15px 28px 0;font-size:15px;font-weight:600;display:flex}.tg-status-icons{align-items:center;gap:6px;display:flex}.tg-bar{justify-content:space-between;align-items:center;height:40px;padding:4px 16px 0;display:flex}.tg-pill{pointer-events:auto;color:#fff;cursor:pointer;background:#44444ab8;border:0;border-radius:999px;align-items:center;gap:6px;height:32px;padding:0 13px;font:500 14px/1 -apple-system,BlinkMacSystemFont,sans-serif;display:inline-flex}.tg-pill--right{cursor:default;gap:14px;padding:0 12px}.tg-home-bar{z-index:9999;pointer-events:none;background:#ffffff57;border-radius:999px;width:134px;height:5px;position:fixed;bottom:7px;left:50%;transform:translate(-50%)}</style>
+    <script>
+      (function () {
+        const listeners = new Set();
+        let backVisible = false;
+        function syncBack() {
+          const btn = document.getElementById('tg-demo-back');
+          if (!btn) return;
+          btn.innerHTML = backVisible
+            ? '<svg width="9" height="14" viewBox="0 0 10 16" fill="none"><path d="M8.5 1.5L2 8l6.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Назад</span>'
+            : '<svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Закрыть</span>';
+        }
+        window.Telegram = {
+          WebApp: {
+            initData: 'demo',
+            platform: 'ios',
+            version: '8.0',
+            colorScheme: 'dark',
+            isFullscreen: true,
+            isVersionAtLeast: () => true,
+            ready() {},
+            expand() {},
+            disableVerticalSwipes() {},
+            setBackgroundColor() {},
+            setBottomBarColor() {},
+            requestFullscreen() {},
+            enableClosingConfirmation() {},
+            disableClosingConfirmation() {},
+            requestWriteAccess: (cb) => cb && cb(true),
+            openLink: (url) => window.open(url, '_blank', 'noopener'),
+            openTelegramLink: (url) => window.open(url, '_blank', 'noopener'),
+            showConfirm: (msg, cb) => cb && cb(window.confirm(msg)),
+            HapticFeedback: { selectionChanged() {}, notificationOccurred() {} },
+            BackButton: {
+              show() { backVisible = true; syncBack(); },
+              hide() { backVisible = false; syncBack(); },
+              onClick(fn) { listeners.add(fn); },
+              offClick(fn) { listeners.delete(fn); },
+            },
+          },
+        };
+        document.addEventListener('DOMContentLoaded', () => {
+          const btn = document.getElementById('tg-demo-back');
+          if (btn) {
+            btn.addEventListener('click', () => {
+              if (backVisible) listeners.forEach((fn) => fn());
+            });
+          }
+          syncBack();
+        });
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-C71H2wcw.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-XKyaHtl9.js">
+    <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-UpyYzOlq.js">
+    <link rel="modulepreload" crossorigin href="./assets/lessons-QW7OgsZl.js">
+    <link rel="modulepreload" crossorigin href="./assets/roadmap-DPl8ZtQ6.js">
+    <link rel="modulepreload" crossorigin href="./assets/tg-DmijM3fs.js">
+    <link rel="modulepreload" crossorigin href="./assets/api-l6AA249A.js">
+    <link rel="modulepreload" crossorigin href="./assets/ExternalLink-BVml1QNp.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-CRzLMJPS.js">
+    <link rel="modulepreload" crossorigin href="./assets/covers-DXS1RV6j.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CoYfwFP5.css">
+  </head>
+  <body>
+    <div class="tg-chrome" aria-hidden="true">
+      <div class="tg-status">
+        <span>9:41</span>
+        <span class="tg-status-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.75" y="1" width="19.5" height="10" rx="2.5" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/><rect x="2.5" y="2.7" width="15" height="6.6" rx="1.2" fill="currentColor"/><rect x="21.5" y="4" width="1.8" height="4" rx="0.9" fill="currentColor" fill-opacity="0.5"/></svg>
+        </span>
+      </div>
+      <div class="tg-bar">
+        <button id="tg-demo-back" class="tg-pill" type="button" tabindex="-1">Закрыть</button>
+        <div class="tg-pill tg-pill--right">
+          <svg width="11" height="7" viewBox="0 0 12 7" fill="none"><path d="M1.5 1.5L6 5.5l4.5-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="14" height="4" viewBox="0 0 14 4" fill="currentColor"><circle cx="2" cy="2" r="1.6"/><circle cx="7" cy="2" r="1.6"/><circle cx="12" cy="2" r="1.6"/></svg>
+        </div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <div class="tg-home-bar" aria-hidden="true"></div>
+  </body>
+</html>

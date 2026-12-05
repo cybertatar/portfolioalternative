@@ -1536,11 +1536,10 @@
     white-space: nowrap;
   }
 
-  /* Side quests: a bento of cards that fills the screen; the biggest project gets the tall one,
-   the newest the wide one */
+  /* Side quests: a 3x2 bento of 5 cards that fills the screen; the newest gets the wide slot */
   .side {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
     gap: var(--gap);
   }
@@ -1548,9 +1547,6 @@
     padding: 0 0 var(--pad);
     display: flex;
     flex-direction: column;
-  }
-  .sq:first-child {
-    grid-row: span 2;
   }
   .sq:last-child {
     grid-column: span 2;
@@ -1573,9 +1569,6 @@
     .side .sq .art {
       flex: none;
       height: 160px;
-    }
-    .sq:first-child {
-      grid-row: auto;
     }
     .sq:last-child {
       grid-column: auto;
@@ -2086,6 +2079,439 @@
   .grid.three {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .case-slot[hidden] {
+    display: none;
+  }
+  .var-text {
+    display: grid;
+    gap: var(--s2);
+    align-content: start;
+  }
+  .var-text .var-tag {
+    font-size: var(--fs-s);
+    color: var(--ink-3);
+    display: inline-block;
+  }
+  .var-text.yes .var-tag {
+    color: var(--gold);
+  }
+  .ux-big {
+    font: 700 var(--fs-h2)/1.1 var(--pixel);
+    color: var(--gold);
+    margin: var(--s2) 0 var(--s3);
+  }
+  /* Key screens carousel: desktop has heading + arrows in one row; mobile moves arrows centered below */
+  .ux-car {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'head nav'
+      'track track';
+    column-gap: var(--gap);
+    row-gap: var(--s5);
+  }
+  .ux-car-h {
+    grid-area: head;
+  }
+  .ux-car-h .lead {
+    margin-bottom: 0;
+  }
+  .ux-car-track {
+    grid-area: track;
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--s2);
+    padding: 0 var(--s2) var(--s4);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ux-car-track::-webkit-scrollbar {
+    display: none;
+  }
+  .ux-car-track figure {
+    flex: 0 0 220px;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .ux-car-nav {
+    grid-area: nav;
+    align-self: end;
+    display: flex;
+    gap: var(--s2);
+  }
+  @media (max-width: 720px) {
+    .ux-car {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'head'
+        'track'
+        'nav';
+      row-gap: var(--s4);
+    }
+    .ux-car-nav {
+      justify-self: center;
+    }
+  }
+  .ux-car-nav button {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: var(--r-ctl);
+    background: var(--fill-2, rgba(238, 242, 245, 0.08));
+    color: var(--ink);
+    font: 600 18px/1 var(--body);
+    cursor: pointer;
+    transition: background 0.2s ease, opacity 0.2s ease;
+  }
+  .ux-car-nav button:hover {
+    background: rgba(238, 242, 245, 0.13);
+  }
+  .ux-car-nav button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  @media (hover: none) {
+    .ux-car-nav {
+      display: none;
+    }
+  }
+  /* Clean light Telegram top bar above wireframe-only captures (no overlap over question text) */
+  .ph .screen.ux-tg-light {
+    display: flex;
+    flex-direction: column;
+    background: #f2f3f7;
+  }
+  .ph .screen .ux-tg-lbar {
+    flex: 0 0 auto;
+    padding: 15% 5% 3%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f2f3f7;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .ph .screen .ux-tg-lbar span {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(60, 60, 67, 0.16);
+    color: #fff;
+    font-size: 8px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .ph .screen .ux-tg-limg {
+    position: static;
+    inset: auto;
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
+  /* Code-rendered Before/After comparison for the Date of Birth heuristic fix */
+  .ux-cmp {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  @media (max-width: 720px) {
+    .ux-cmp {
+      grid-template-columns: 1fr;
+    }
+  }
+  .ux-cmp-card {
+    display: grid;
+    gap: var(--s4);
+    align-content: start;
+    padding: var(--pad);
+  }
+  .ux-cmp-card.yes .kick {
+    color: var(--gold);
+  }
+  .ux-wf-stack {
+    display: grid;
+    gap: var(--s3);
+  }
+  .ux-wf {
+    display: grid;
+    gap: var(--s2);
+    padding: var(--s4);
+    border-radius: var(--r-in);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .ux-wf.bad {
+    background: rgba(235, 110, 110, 0.09);
+  }
+  .ux-wf.good {
+    background: rgba(92, 207, 143, 0.09);
+  }
+  .ux-wf-tag {
+    font-size: var(--fs-s);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .ux-wf.bad .ux-wf-tag {
+    color: #f08c8c;
+  }
+  .ux-wf.good .ux-wf-tag {
+    color: var(--green);
+  }
+  .ux-wf-lbl {
+    font-size: var(--fs-s);
+    color: var(--ink-3);
+  }
+  .ux-wf-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 38px;
+    padding: var(--s2) var(--s3);
+    border-radius: var(--r-ctl);
+    background: rgba(11, 17, 24, 0.72);
+    color: var(--ink-3);
+    font-size: var(--fs-s);
+  }
+  .ux-wf-in.foc {
+    background: rgba(74, 158, 255, 0.16);
+    color: var(--ink);
+  }
+  .ux-caret {
+    display: inline-block;
+    width: 2px;
+    height: 14px;
+    margin-right: 4px;
+    vertical-align: -2px;
+    background: #64a8ff;
+  }
+  .ux-wf-hint {
+    font-size: var(--fs-s);
+    color: var(--ink-3);
+  }
+  .ux-cmp-note {
+    font-size: var(--fs-s);
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  /* Crisp typographic Telegram chat-bubble cards for Community Feedback */
+  .ux-quote {
+    display: grid;
+    gap: var(--s4);
+    align-content: space-between;
+    padding: var(--pad);
+  }
+  .ux-bubble {
+    display: grid;
+    gap: var(--s2);
+    padding: var(--s4);
+    border-radius: var(--r-in);
+    background: rgba(100, 168, 255, 0.09);
+  }
+  .ux-bwho {
+    font-size: var(--fs-s);
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .ux-bubble blockquote {
+    margin: 0;
+    color: var(--ink);
+    font-size: var(--fs-ui);
+    line-height: 1.5;
+  }
+  .ux-btime {
+    justify-self: end;
+    font-size: var(--fs-s);
+    color: var(--ink-3);
+  }
+  .ux-quote figcaption {
+    color: var(--ink-2);
+    font-size: var(--fs-s);
+    line-height: 1.5;
+  }
+  /* UX Trainer cover: top-down belly-up Kegle with the iPhone resting on his soft belly */
+  .ux-cover {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #13171d url(img/cover-ux-bg.svg) center / cover no-repeat;
+  }
+  .ux-cover.dive {
+    position: fixed;
+    display: block;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    filter: none;
+  }
+  .qd.can-open .scene .cover.ux-cover,
+  .last .lq-cover .ux-cover {
+    filter: brightness(0.88);
+    transition: filter 0.2s ease;
+  }
+  .qd.can-open .scene:hover .cover.ux-cover,
+  .last button:hover .lq-cover .ux-cover {
+    filter: brightness(1);
+  }
+  .ux-cover.dive .ux-belly-cat {
+    filter: none;
+  }
+  .ux-cover-stage {
+    position: absolute;
+    inset: 0;
+  }
+  .ux-belly-scene {
+    position: absolute;
+    top: 9%;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    aspect-ratio: 638 / 1066;
+    transform-origin: 29.1% 40.2%;
+  }
+  .ux-belly-cat {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.38));
+  }
+  .ux-belly-screen {
+    position: absolute;
+    left: 24.4%;
+    top: 32.9%;
+    width: 33.8%;
+    height: 40.5%;
+    z-index: 1;
+    border-radius: 10% / 5%;
+    overflow: hidden;
+    background: #111113;
+  }
+  .ux-belly-screen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .ux-belly-island {
+    position: absolute;
+    top: 2.4%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28%;
+    height: 3.4%;
+    border-radius: 999px;
+    background: #000;
+    z-index: 2;
+    pointer-events: none;
+  }
+  /* Live embedded Mini App in Hero */
+  .live-ux {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 76px var(--gap) 28px;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .live-ux[hidden] {
+    display: none;
+  }
+  .live-ux-stage {
+    position: relative;
+    z-index: 2;
+    height: min(680px, 100%);
+    aspect-ratio: 450 / 920;
+    max-width: calc(100vw - 2 * var(--gap));
+    transform-origin: 18% 20%;
+  }
+  .live-ux-wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.48));
+  }
+  .live-ux-wrap .ph {
+    width: 100%;
+    height: 100%;
+  }
+  .live-ux-poster {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    pointer-events: none;
+  }
+  .live-ux-wrap iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 390px;
+    height: var(--ux-h, 844px);
+    transform: scale(var(--ux-s, 1));
+    transform-origin: 0 0;
+    border: 0;
+    display: block;
+    background: #111113;
+  }
+  .live-ux-tag {
+    position: absolute;
+    left: calc(100% + 20px);
+    top: 28%;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    padding: var(--s2) var(--s4);
+    border-radius: var(--r-ctl);
+    background: var(--gold);
+    color: var(--gold-ink);
+    font-size: var(--fs-s);
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    pointer-events: none;
+  }
+  .live-ux.on .live-ux-tag:not(.hide) {
+    opacity: 1;
+    transform: none;
+  }
+  .live-ux-tag.hide {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  @media (max-width: 860px) {
+    .live-ux {
+      padding-bottom: 64px;
+    }
+    .live-ux-tag {
+      left: 50%;
+      top: calc(100% + 12px);
+      transform: translate(-50%, 8px);
+    }
+    .live-ux.on .live-ux-tag:not(.hide) {
+      transform: translateX(-50%);
+    }
+    .live-ux-tag.hide {
+      transform: translate(-50%, 6px);
+    }
+  }
   .n {
     font: 700 var(--fs-px)/1 var(--pixel);
     color: var(--ink-3);
@@ -2183,7 +2609,8 @@
     line-height: 1.45;
     color: var(--ink-3);
   }
-  #c-overview > .aside {
+  #c-overview > .aside,
+  #u-overview > .aside {
     margin: var(--s4) 0 var(--s6);
   }
   /* Problems and solutions: a card per solution, the problem quieter, what we did in full ink;
@@ -4234,6 +4661,7 @@
   </div>
   <div class="reading">
     <div class="inner">
+      <div class="case-slot" data-case="psb">
       <!-- The PSB case, the only open one. Built by tools/case-psb/build.js from its data.js:
            edit those and run `node tools/case-psb/build.js`, not this block -->
       <!-- case:psb -->
@@ -4407,6 +4835,117 @@
 </div>
 <svg class="sprites" aria-hidden="true" focusable="false"><symbol id="spr-swordsman" viewBox="0 0 24 26" shape-rendering="crispEdges"><rect x="9" y="1" width="2" height="1" fill="#8a5d3b"/><rect x="12" y="1" width="2" height="1" fill="#8a5d3b"/><rect x="7" y="2" width="10" height="1" fill="#8a5d3b"/><rect x="18" y="2" width="1" height="1" fill="#8a5d3b"/><rect x="6" y="3" width="14" height="1" fill="#8a5d3b"/><rect x="5" y="4" width="16" height="1" fill="#8a5d3b"/><rect x="5" y="5" width="15" height="1" fill="#8a5d3b"/><rect x="20" y="5" width="1" height="1" fill="#6b4529"/><rect x="4" y="6" width="16" height="1" fill="#8a5d3b"/><rect x="20" y="6" width="1" height="1" fill="#6b4529"/><rect x="4" y="7" width="3" height="1" fill="#8a5d3b"/><rect x="7" y="7" width="1" height="1" fill="#f1d5b8"/><rect x="8" y="7" width="5" height="1" fill="#8a5d3b"/><rect x="13" y="7" width="1" height="1" fill="#f1d5b8"/><rect x="14" y="7" width="5" height="1" fill="#8a5d3b"/><rect x="19" y="7" width="2" height="1" fill="#6b4529"/><rect x="4" y="8" width="2" height="1" fill="#8a5d3b"/><rect x="6" y="8" width="3" height="1" fill="#f1d5b8"/><rect x="9" y="8" width="2" height="1" fill="#8a5d3b"/><rect x="11" y="8" width="5" height="1" fill="#f1d5b8"/><rect x="16" y="8" width="3" height="1" fill="#8a5d3b"/><rect x="19" y="8" width="2" height="1" fill="#6b4529"/><rect x="4" y="9" width="2" height="1" fill="#8a5d3b"/><rect x="6" y="9" width="11" height="1" fill="#f1d5b8"/><rect x="17" y="9" width="2" height="1" fill="#8a5d3b"/><rect x="19" y="9" width="1" height="1" fill="#6b4529"/><rect x="4" y="10" width="1" height="1" fill="#8a5d3b"/><rect x="5" y="10" width="12" height="1" fill="#f1d5b8"/><rect x="17" y="10" width="1" height="1" fill="#e2bc98"/><rect x="18" y="10" width="1" height="1" fill="#8a5d3b"/><rect x="19" y="10" width="1" height="1" fill="#6b4529"/><rect x="4" y="11" width="1" height="1" fill="#8a5d3b"/><rect x="5" y="11" width="12" height="1" fill="#f1d5b8"/><rect x="17" y="11" width="1" height="1" fill="#e2bc98"/><rect x="18" y="11" width="1" height="1" fill="#8a5d3b"/><rect x="19" y="11" width="1" height="1" fill="#6b4529"/><rect x="5" y="12" width="12" height="1" fill="#f1d5b8"/><rect x="17" y="12" width="2" height="1" fill="#e2bc98"/><rect x="6" y="13" width="11" height="1" fill="#f1d5b8"/><rect x="17" y="13" width="1" height="1" fill="#e2bc98"/><rect x="20" y="13" width="1" height="1" fill="#c9ced6"/><rect x="6" y="14" width="11" height="1" fill="#f1d5b8"/><rect x="17" y="14" width="1" height="1" fill="#e2bc98"/><rect x="19" y="14" width="1" height="1" fill="#c9ced6"/><rect x="20" y="14" width="1" height="1" fill="#9aa3b0"/><rect x="7" y="15" width="10" height="1" fill="#f1d5b8"/><rect x="18" y="15" width="1" height="1" fill="#9c7a3c"/><rect x="19" y="15" width="1" height="1" fill="#9aa3b0"/><rect x="9" y="16" width="6" height="1" fill="#f1d5b8"/><rect x="18" y="16" width="1" height="1" fill="#7d6030"/><rect x="7" y="17" width="7" height="1" fill="#cc9097"/><rect x="14" y="17" width="3" height="1" fill="#b0737c"/><rect x="6" y="18" width="9" height="1" fill="#cc9097"/><rect x="15" y="18" width="3" height="1" fill="#b0737c"/><rect x="5" y="19" width="10" height="1" fill="#cc9097"/><rect x="15" y="19" width="4" height="1" fill="#b0737c"/><rect x="5" y="20" width="10" height="1" fill="#cc9097"/><rect x="15" y="20" width="4" height="1" fill="#b0737c"/><rect x="4" y="21" width="12" height="1" fill="#cc9097"/><rect x="16" y="21" width="4" height="1" fill="#b0737c"/><rect x="3" y="22" width="4" height="1" fill="#cc9097"/><rect x="7" y="22" width="4" height="1" fill="#9c7a3c"/><rect x="11" y="22" width="2" height="1" fill="#d6ae55"/><rect x="13" y="22" width="4" height="1" fill="#9c7a3c"/><rect x="17" y="22" width="4" height="1" fill="#b0737c"/><rect x="3" y="23" width="13" height="1" fill="#cc9097"/><rect x="16" y="23" width="5" height="1" fill="#b0737c"/><rect x="3" y="24" width="13" height="1" fill="#cc9097"/><rect x="16" y="24" width="5" height="1" fill="#b0737c"/><rect x="3" y="25" width="13" height="1" fill="#cc9097"/><rect x="16" y="25" width="5" height="1" fill="#b0737c"/></symbol><symbol id="spr-swordsman-happy" viewBox="0 0 24 26" shape-rendering="crispEdges"><rect x="9" y="11" width="1" height="1" fill="#29251e"/><rect x="14" y="11" width="1" height="1" fill="#29251e"/><rect x="9" y="12" width="1" height="1" fill="#29251e"/><rect x="14" y="12" width="1" height="1" fill="#29251e"/><rect x="7" y="13" width="1" height="1" fill="#e3a99c"/><rect x="16" y="13" width="1" height="1" fill="#e3a99c"/><rect x="11" y="14" width="1" height="1" fill="#9c5a4a"/><rect x="13" y="14" width="1" height="1" fill="#9c5a4a"/><rect x="12" y="15" width="1" height="1" fill="#9c5a4a"/></symbol><symbol id="spr-swordsman-blink" viewBox="0 0 24 26" shape-rendering="crispEdges"><rect x="9" y="12" width="1" height="1" fill="#29251e"/><rect x="14" y="12" width="1" height="1" fill="#29251e"/><rect x="7" y="13" width="1" height="1" fill="#e3a99c"/><rect x="16" y="13" width="1" height="1" fill="#e3a99c"/><rect x="11" y="14" width="1" height="1" fill="#9c5a4a"/><rect x="13" y="14" width="1" height="1" fill="#9c5a4a"/><rect x="12" y="15" width="1" height="1" fill="#9c5a4a"/></symbol><symbol id="spr-swordsman-sad" viewBox="0 0 24 26" shape-rendering="crispEdges"><rect x="9" y="9" width="1" height="1" fill="#29251e"/><rect x="14" y="9" width="1" height="1" fill="#29251e"/><rect x="8" y="10" width="1" height="1" fill="#29251e"/><rect x="15" y="10" width="1" height="1" fill="#29251e"/><rect x="9" y="11" width="1" height="1" fill="#29251e"/><rect x="14" y="11" width="1" height="1" fill="#29251e"/><rect x="9" y="12" width="1" height="1" fill="#29251e"/><rect x="14" y="12" width="1" height="1" fill="#29251e"/><rect x="16" y="13" width="1" height="1" fill="#8fb2d6"/><rect x="12" y="14" width="1" height="1" fill="#9c5a4a"/><rect x="16" y="14" width="1" height="1" fill="#8fb2d6"/><rect x="11" y="15" width="1" height="1" fill="#9c5a4a"/><rect x="13" y="15" width="1" height="1" fill="#9c5a4a"/></symbol><symbol id="spr-mage" viewBox="0 0 24 32" shape-rendering="crispEdges"><rect x="15" y="0" width="2" height="1" fill="#3a6ea5"/><rect x="13" y="1" width="1" height="1" fill="#4f81b6"/><rect x="14" y="1" width="2" height="1" fill="#3a6ea5"/><rect x="12" y="2" width="2" height="1" fill="#4f81b6"/><rect x="14" y="2" width="1" height="1" fill="#3a6ea5"/><rect x="11" y="3" width="3" height="1" fill="#4f81b6"/><rect x="14" y="3" width="1" height="1" fill="#3a6ea5"/><rect x="10" y="4" width="4" height="1" fill="#4f81b6"/><rect x="14" y="4" width="1" height="1" fill="#3a6ea5"/><rect x="9" y="5" width="5" height="1" fill="#4f81b6"/><rect x="14" y="5" width="2" height="1" fill="#3a6ea5"/><rect x="8" y="6" width="7" height="1" fill="#4f81b6"/><rect x="15" y="6" width="1" height="1" fill="#3a6ea5"/><rect x="7" y="7" width="8" height="1" fill="#4f81b6"/><rect x="15" y="7" width="2" height="1" fill="#3a6ea5"/><rect x="6" y="8" width="10" height="1" fill="#d6ae55"/><rect x="16" y="8" width="2" height="1" fill="#b38f3d"/><rect x="3" y="9" width="16" height="1" fill="#4f81b6"/><rect x="19" y="9" width="2" height="1" fill="#3a6ea5"/><rect x="1" y="10" width="20" height="1" fill="#4f81b6"/><rect x="21" y="10" width="2" height="1" fill="#3a6ea5"/><rect x="2" y="11" width="20" height="1" fill="#3a6ea5"/><rect x="4" y="12" width="17" height="1" fill="#fbf8f1"/><rect x="21" y="12" width="1" height="1" fill="#ddd5c3"/><rect x="3" y="13" width="5" height="1" fill="#fbf8f1"/><rect x="8" y="13" width="1" height="1" fill="#ddd5c3"/><rect x="9" y="13" width="6" height="1" fill="#fbf8f1"/><rect x="15" y="13" width="1" height="1" fill="#ddd5c3"/><rect x="16" y="13" width="5" height="1" fill="#fbf8f1"/><rect x="21" y="13" width="1" height="1" fill="#ddd5c3"/><rect x="3" y="14" width="3" height="1" fill="#fbf8f1"/><rect x="6" y="14" width="11" height="1" fill="#f1d5b8"/><rect x="17" y="14" width="2" height="1" fill="#e2bc98"/><rect x="19" y="14" width="2" height="1" fill="#fbf8f1"/><rect x="21" y="14" width="1" height="1" fill="#ddd5c3"/><rect x="3" y="15" width="2" height="1" fill="#fbf8f1"/><rect x="5" y="15" width="12" height="1" fill="#f1d5b8"/><rect x="17" y="15" width="2" height="1" fill="#e2bc98"/><rect x="20" y="15" width="1" height="1" fill="#fbf8f1"/><rect x="21" y="15" width="1" height="1" fill="#ddd5c3"/><rect x="3" y="16" width="2" height="1" fill="#fbf8f1"/><rect x="5" y="16" width="12" height="1" fill="#f1d5b8"/><rect x="17" y="16" width="2" height="1" fill="#e2bc98"/><rect x="20" y="16" width="1" height="1" fill="#fbf8f1"/><rect x="21" y="16" width="1" height="1" fill="#ddd5c3"/><rect x="3" y="17" width="2" height="1" fill="#fbf8f1"/><rect x="5" y="17" width="12" height="1" fill="#f1d5b8"/><rect x="17" y="17" width="2" height="1" fill="#e2bc98"/><rect x="20" y="17" width="2" height="1" fill="#ddd5c3"/><rect x="3" y="18" width="2" height="1" fill="#fbf8f1"/><rect x="5" y="18" width="12" height="1" fill="#f1d5b8"/><rect x="17" y="18" width="2" height="1" fill="#e2bc98"/><rect x="20" y="18" width="2" height="1" fill="#ddd5c3"/><rect x="3" y="19" width="2" height="1" fill="#fbf8f1"/><rect x="6" y="19" width="11" height="1" fill="#f1d5b8"/><rect x="17" y="19" width="1" height="1" fill="#e2bc98"/><rect x="20" y="19" width="2" height="1" fill="#ddd5c3"/><rect x="3" y="20" width="3" height="1" fill="#fbf8f1"/><rect x="6" y="20" width="11" height="1" fill="#f1d5b8"/><rect x="17" y="20" width="1" height="1" fill="#e2bc98"/><rect x="19" y="20" width="1" height="1" fill="#fbf8f1"/><rect x="20" y="20" width="2" height="1" fill="#ddd5c3"/><rect x="4" y="21" width="2" height="1" fill="#fbf8f1"/><rect x="7" y="21" width="10" height="1" fill="#f1d5b8"/><rect x="19" y="21" width="2" height="1" fill="#ddd5c3"/><rect x="4" y="22" width="2" height="1" fill="#fbf8f1"/><rect x="9" y="22" width="6" height="1" fill="#f1d5b8"/><rect x="19" y="22" width="2" height="1" fill="#ddd5c3"/><rect x="4" y="23" width="1" height="1" fill="#fbf8f1"/><rect x="7" y="23" width="10" height="1" fill="#d6ae55"/><rect x="20" y="23" width="1" height="1" fill="#ddd5c3"/><rect x="6" y="24" width="9" height="1" fill="#8fb2d6"/><rect x="15" y="24" width="3" height="1" fill="#6f97c4"/><rect x="5" y="25" width="10" height="1" fill="#8fb2d6"/><rect x="15" y="25" width="4" height="1" fill="#6f97c4"/><rect x="4" y="26" width="7" height="1" fill="#8fb2d6"/><rect x="11" y="26" width="2" height="1" fill="#d6ae55"/><rect x="13" y="26" width="3" height="1" fill="#8fb2d6"/><rect x="16" y="26" width="4" height="1" fill="#6f97c4"/><rect x="3" y="27" width="8" height="1" fill="#8fb2d6"/><rect x="11" y="27" width="2" height="1" fill="#d6ae55"/><rect x="13" y="27" width="3" height="1" fill="#8fb2d6"/><rect x="16" y="27" width="5" height="1" fill="#6f97c4"/><rect x="2" y="28" width="15" height="1" fill="#8fb2d6"/><rect x="17" y="28" width="5" height="1" fill="#6f97c4"/><rect x="2" y="29" width="15" height="1" fill="#8fb2d6"/><rect x="17" y="29" width="5" height="1" fill="#6f97c4"/><rect x="2" y="30" width="15" height="1" fill="#8fb2d6"/><rect x="17" y="30" width="5" height="1" fill="#6f97c4"/><rect x="2" y="31" width="15" height="1" fill="#8fb2d6"/><rect x="17" y="31" width="5" height="1" fill="#6f97c4"/></symbol><symbol id="spr-mage-happy" viewBox="0 0 24 32" shape-rendering="crispEdges"><rect x="9" y="17" width="1" height="1" fill="#29251e"/><rect x="14" y="17" width="1" height="1" fill="#29251e"/><rect x="9" y="18" width="1" height="1" fill="#29251e"/><rect x="14" y="18" width="1" height="1" fill="#29251e"/><rect x="7" y="19" width="1" height="1" fill="#e3a99c"/><rect x="16" y="19" width="1" height="1" fill="#e3a99c"/><rect x="11" y="20" width="2" height="1" fill="#9c5a4a"/></symbol><symbol id="spr-mage-blink" viewBox="0 0 24 32" shape-rendering="crispEdges"><rect x="9" y="18" width="1" height="1" fill="#29251e"/><rect x="14" y="18" width="1" height="1" fill="#29251e"/><rect x="7" y="19" width="1" height="1" fill="#e3a99c"/><rect x="16" y="19" width="1" height="1" fill="#e3a99c"/><rect x="11" y="20" width="2" height="1" fill="#9c5a4a"/></symbol><symbol id="spr-mage-sad" viewBox="0 0 24 32" shape-rendering="crispEdges"><rect x="9" y="15" width="1" height="1" fill="#29251e"/><rect x="14" y="15" width="1" height="1" fill="#29251e"/><rect x="8" y="16" width="1" height="1" fill="#29251e"/><rect x="15" y="16" width="1" height="1" fill="#29251e"/><rect x="9" y="17" width="1" height="1" fill="#29251e"/><rect x="14" y="17" width="1" height="1" fill="#29251e"/><rect x="9" y="18" width="1" height="1" fill="#29251e"/><rect x="14" y="18" width="1" height="1" fill="#29251e"/><rect x="16" y="19" width="1" height="1" fill="#8fb2d6"/><rect x="11" y="20" width="2" height="1" fill="#9c5a4a"/><rect x="16" y="20" width="1" height="1" fill="#8fb2d6"/><rect x="10" y="21" width="1" height="1" fill="#9c5a4a"/><rect x="13" y="21" width="1" height="1" fill="#9c5a4a"/></symbol><symbol id="spr-arm-sword" viewBox="0 0 4 7" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#f1d5b8"/><rect x="0" y="1" width="4" height="1" fill="#f1d5b8"/><rect x="0" y="2" width="4" height="1" fill="#cc9097"/><rect x="0" y="3" width="4" height="1" fill="#cc9097"/><rect x="0" y="4" width="4" height="1" fill="#b0737c"/><rect x="0" y="5" width="4" height="1" fill="#b0737c"/><rect x="0" y="6" width="4" height="1" fill="#b0737c"/></symbol><symbol id="spr-phone" viewBox="0 0 8 12" shape-rendering="crispEdges"><rect x="1" y="0" width="6" height="1" fill="#3d382f"/><rect x="0" y="1" width="3" height="1" fill="#3d382f"/><rect x="3" y="1" width="2" height="1" fill="#29251e"/><rect x="5" y="1" width="3" height="1" fill="#3d382f"/><rect x="0" y="2" width="1" height="1" fill="#3d382f"/><rect x="1" y="2" width="6" height="1" fill="#8fb2d6"/><rect x="7" y="2" width="1" height="1" fill="#3d382f"/><rect x="0" y="3" width="1" height="1" fill="#3d382f"/><rect x="1" y="3" width="1" height="1" fill="#8fb2d6"/><rect x="2" y="3" width="4" height="1" fill="#f7f3ea"/><rect x="6" y="3" width="1" height="1" fill="#8fb2d6"/><rect x="7" y="3" width="1" height="1" fill="#3d382f"/><rect x="0" y="4" width="1" height="1" fill="#3d382f"/><rect x="1" y="4" width="6" height="1" fill="#8fb2d6"/><rect x="7" y="4" width="1" height="1" fill="#3d382f"/><rect x="0" y="5" width="1" height="1" fill="#3d382f"/><rect x="1" y="5" width="1" height="1" fill="#8fb2d6"/><rect x="2" y="5" width="2" height="1" fill="#f7f3ea"/><rect x="4" y="5" width="3" height="1" fill="#8fb2d6"/><rect x="7" y="5" width="1" height="1" fill="#3d382f"/><rect x="0" y="6" width="1" height="1" fill="#3d382f"/><rect x="1" y="6" width="6" height="1" fill="#8fb2d6"/><rect x="7" y="6" width="1" height="1" fill="#3d382f"/><rect x="0" y="7" width="1" height="1" fill="#3d382f"/><rect x="1" y="7" width="1" height="1" fill="#8fb2d6"/><rect x="2" y="7" width="4" height="1" fill="#f7f3ea"/><rect x="6" y="7" width="1" height="1" fill="#8fb2d6"/><rect x="7" y="7" width="1" height="1" fill="#3d382f"/><rect x="0" y="8" width="1" height="1" fill="#3d382f"/><rect x="1" y="8" width="6" height="1" fill="#8fb2d6"/><rect x="7" y="8" width="1" height="1" fill="#3d382f"/><rect x="0" y="9" width="1" height="1" fill="#3d382f"/><rect x="1" y="9" width="1" height="1" fill="#8fb2d6"/><rect x="2" y="9" width="2" height="1" fill="#f7f3ea"/><rect x="4" y="9" width="3" height="1" fill="#8fb2d6"/><rect x="7" y="9" width="1" height="1" fill="#3d382f"/><rect x="0" y="10" width="1" height="1" fill="#3d382f"/><rect x="1" y="10" width="6" height="1" fill="#8fb2d6"/><rect x="7" y="10" width="1" height="1" fill="#3d382f"/><rect x="1" y="11" width="6" height="1" fill="#3d382f"/></symbol><symbol id="spr-arm-mage" viewBox="0 0 4 7" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#f1d5b8"/><rect x="0" y="1" width="4" height="1" fill="#f1d5b8"/><rect x="0" y="2" width="4" height="1" fill="#d6ae55"/><rect x="0" y="3" width="4" height="1" fill="#8fb2d6"/><rect x="0" y="4" width="4" height="1" fill="#8fb2d6"/><rect x="0" y="5" width="4" height="1" fill="#6f97c4"/><rect x="0" y="6" width="4" height="1" fill="#6f97c4"/></symbol><symbol id="spr-cloud" viewBox="0 0 44 22" shape-rendering="crispEdges"><rect x="24" y="0" width="6" height="1" fill="#fbf8f1"/><rect x="14" y="1" width="6" height="1" fill="#fbf8f1"/><rect x="22" y="1" width="10" height="1" fill="#fbf8f1"/><rect x="12" y="2" width="21" height="1" fill="#fbf8f1"/><rect x="11" y="3" width="23" height="1" fill="#fbf8f1"/><rect x="10" y="4" width="24" height="1" fill="#fbf8f1"/><rect x="10" y="5" width="14" height="1" fill="#fbf8f1"/><rect x="24" y="5" width="11" height="1" fill="#e9e2d3"/><rect x="9" y="6" width="24" height="1" fill="#e9e2d3"/><rect x="33" y="6" width="6" height="1" fill="#fbf8f1"/><rect x="5" y="7" width="6" height="1" fill="#fbf8f1"/><rect x="11" y="7" width="8" height="1" fill="#e9e2d3"/><rect x="19" y="7" width="6" height="1" fill="#fbf8f1"/><rect x="25" y="7" width="7" height="1" fill="#e9e2d3"/><rect x="32" y="7" width="8" height="1" fill="#fbf8f1"/><rect x="4" y="8" width="8" height="1" fill="#fbf8f1"/><rect x="12" y="8" width="5" height="1" fill="#e9e2d3"/><rect x="17" y="8" width="10" height="1" fill="#fbf8f1"/><rect x="27" y="8" width="4" height="1" fill="#e9e2d3"/><rect x="31" y="8" width="10" height="1" fill="#fbf8f1"/><rect x="3" y="9" width="10" height="1" fill="#fbf8f1"/><rect x="13" y="9" width="3" height="1" fill="#e9e2d3"/><rect x="16" y="9" width="12" height="1" fill="#fbf8f1"/><rect x="28" y="9" width="2" height="1" fill="#e9e2d3"/><rect x="30" y="9" width="12" height="1" fill="#fbf8f1"/><rect x="2" y="10" width="12" height="1" fill="#fbf8f1"/><rect x="14" y="10" width="1" height="1" fill="#e9e2d3"/><rect x="15" y="10" width="28" height="1" fill="#fbf8f1"/><rect x="1" y="11" width="28" height="1" fill="#fbf8f1"/><rect x="29" y="11" width="14" height="1" fill="#e9e2d3"/><rect x="1" y="12" width="9" height="1" fill="#e9e2d3"/><rect x="10" y="12" width="4" height="1" fill="#fbf8f1"/><rect x="14" y="12" width="16" height="1" fill="#e9e2d3"/><rect x="30" y="12" width="4" height="1" fill="#fbf8f1"/><rect x="34" y="12" width="9" height="1" fill="#e9e2d3"/><rect x="1" y="13" width="7" height="1" fill="#e9e2d3"/><rect x="8" y="13" width="8" height="1" fill="#fbf8f1"/><rect x="16" y="13" width="12" height="1" fill="#e9e2d3"/><rect x="28" y="13" width="8" height="1" fill="#fbf8f1"/><rect x="36" y="13" width="7" height="1" fill="#e9e2d3"/><rect x="1" y="14" width="7" height="1" fill="#e9e2d3"/><rect x="8" y="14" width="8" height="1" fill="#fbf8f1"/><rect x="16" y="14" width="12" height="1" fill="#e9e2d3"/><rect x="28" y="14" width="8" height="1" fill="#fbf8f1"/><rect x="36" y="14" width="7" height="1" fill="#e9e2d3"/><rect x="1" y="15" width="42" height="1" fill="#e9e2d3"/><rect x="1" y="16" width="36" height="1" fill="#e9e2d3"/><rect x="37" y="16" width="5" height="1" fill="#cbc1ab"/><rect x="2" y="17" width="5" height="1" fill="#cbc1ab"/><rect x="7" y="17" width="30" height="1" fill="#e9e2d3"/><rect x="37" y="17" width="4" height="1" fill="#cbc1ab"/><rect x="3" y="18" width="4" height="1" fill="#cbc1ab"/><rect x="7" y="18" width="30" height="1" fill="#e9e2d3"/><rect x="37" y="18" width="3" height="1" fill="#cbc1ab"/><rect x="4" y="19" width="35" height="1" fill="#cbc1ab"/><rect x="5" y="20" width="31" height="1" fill="#cbc1ab"/><rect x="10" y="21" width="4" height="1" fill="#cbc1ab"/><rect x="17" y="21" width="10" height="1" fill="#cbc1ab"/><rect x="30" y="21" width="4" height="1" fill="#cbc1ab"/></symbol><symbol id="spr-puff" viewBox="0 0 4 4" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#fbf8f1"/><rect x="0" y="1" width="3" height="1" fill="#fbf8f1"/><rect x="3" y="1" width="1" height="1" fill="#e9e2d3"/><rect x="0" y="2" width="1" height="1" fill="#fbf8f1"/><rect x="1" y="2" width="2" height="1" fill="#e9e2d3"/><rect x="3" y="2" width="1" height="1" fill="#cbc1ab"/><rect x="1" y="3" width="2" height="1" fill="#cbc1ab"/></symbol><symbol id="spr-quest" viewBox="0 0 4 9" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#d6ae55"/><rect x="0" y="1" width="4" height="1" fill="#d6ae55"/><rect x="0" y="2" width="4" height="1" fill="#d6ae55"/><rect x="0" y="3" width="4" height="1" fill="#d6ae55"/><rect x="1" y="4" width="2" height="1" fill="#d6ae55"/><rect x="1" y="5" width="2" height="1" fill="#d6ae55"/><rect x="1" y="7" width="2" height="1" fill="#d6ae55"/><rect x="1" y="8" width="2" height="1" fill="#d6ae55"/></symbol><symbol id="spr-arm-elder" viewBox="0 0 4 6" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="1" fill="#f1d5b8"/><rect x="0" y="1" width="4" height="1" fill="#f1d5b8"/><rect x="0" y="2" width="4" height="1" fill="#b7a6d2"/><rect x="0" y="3" width="4" height="1" fill="#b7a6d2"/><rect x="0" y="4" width="4" height="1" fill="#9a87bd"/><rect x="0" y="5" width="4" height="1" fill="#9a87bd"/></symbol><symbol id="spr-elder" viewBox="0 0 24 26" shape-rendering="crispEdges"><rect x="8" y="2" width="8" height="1" fill="#b7a6d2"/><rect x="6" y="3" width="12" height="1" fill="#b7a6d2"/><rect x="18" y="3" width="1" height="1" fill="#9a87bd"/><rect x="5" y="4" width="13" height="1" fill="#b7a6d2"/><rect x="18" y="4" width="2" height="1" fill="#9a87bd"/><rect x="4" y="5" width="15" height="1" fill="#b7a6d2"/><rect x="19" y="5" width="2" height="1" fill="#9a87bd"/><rect x="4" y="6" width="15" height="1" fill="#b7a6d2"/><rect x="19" y="6" width="2" height="1" fill="#9a87bd"/><rect x="3" y="7" width="4" height="1" fill="#b7a6d2"/><rect x="7" y="7" width="9" height="1" fill="#f1d5b8"/><rect x="16" y="7" width="1" height="1" fill="#e2bc98"/><rect x="17" y="7" width="2" height="1" fill="#b7a6d2"/><rect x="19" y="7" width="2" height="1" fill="#9a87bd"/><rect x="21" y="7" width="1" height="1" fill="#7f6ca6"/><rect x="3" y="8" width="3" height="1" fill="#b7a6d2"/><rect x="6" y="8" width="10" height="1" fill="#f1d5b8"/><rect x="16" y="8" width="2" height="1" fill="#e2bc98"/><rect x="18" y="8" width="1" height="1" fill="#b7a6d2"/><rect x="19" y="8" width="2" height="1" fill="#9a87bd"/><rect x="21" y="8" width="1" height="1" fill="#7f6ca6"/><rect x="3" y="9" width="3" height="1" fill="#b7a6d2"/><rect x="6" y="9" width="10" height="1" fill="#f1d5b8"/><rect x="16" y="9" width="2" height="1" fill="#e2bc98"/><rect x="18" y="9" width="1" height="1" fill="#b7a6d2"/><rect x="19" y="9" width="2" height="1" fill="#9a87bd"/><rect x="21" y="9" width="1" height="1" fill="#7f6ca6"/><rect x="3" y="10" width="3" height="1" fill="#b7a6d2"/><rect x="6" y="10" width="10" height="1" fill="#f1d5b8"/><rect x="16" y="10" width="2" height="1" fill="#e2bc98"/><rect x="18" y="10" width="1" height="1" fill="#b7a6d2"/><rect x="19" y="10" width="2" height="1" fill="#9a87bd"/><rect x="21" y="10" width="1" height="1" fill="#7f6ca6"/><rect x="3" y="11" width="3" height="1" fill="#b7a6d2"/><rect x="6" y="11" width="10" height="1" fill="#f1d5b8"/><rect x="16" y="11" width="2" height="1" fill="#e2bc98"/><rect x="18" y="11" width="1" height="1" fill="#b7a6d2"/><rect x="19" y="11" width="2" height="1" fill="#9a87bd"/><rect x="21" y="11" width="1" height="1" fill="#7f6ca6"/><rect x="3" y="12" width="4" height="1" fill="#b7a6d2"/><rect x="7" y="12" width="9" height="1" fill="#f1d5b8"/><rect x="16" y="12" width="1" height="1" fill="#e2bc98"/><rect x="17" y="12" width="2" height="1" fill="#b7a6d2"/><rect x="19" y="12" width="2" height="1" fill="#9a87bd"/><rect x="21" y="12" width="1" height="1" fill="#7f6ca6"/><rect x="3" y="13" width="3" height="1" fill="#b7a6d2"/><rect x="6" y="13" width="12" height="1" fill="#fbf8f1"/><rect x="18" y="13" width="1" height="1" fill="#ddd5c3"/><rect x="19" y="13" width="2" height="1" fill="#9a87bd"/><rect x="21" y="13" width="1" height="1" fill="#7f6ca6"/><rect x="5" y="14" width="13" height="1" fill="#fbf8f1"/><rect x="18" y="14" width="1" height="1" fill="#ddd5c3"/><rect x="5" y="15" width="13" height="1" fill="#fbf8f1"/><rect x="18" y="15" width="1" height="1" fill="#ddd5c3"/><rect x="4" y="16" width="1" height="1" fill="#b7a6d2"/><rect x="5" y="16" width="12" height="1" fill="#fbf8f1"/><rect x="17" y="16" width="2" height="1" fill="#ddd5c3"/><rect x="19" y="16" width="1" height="1" fill="#9a87bd"/><rect x="4" y="17" width="2" height="1" fill="#b7a6d2"/><rect x="6" y="17" width="11" height="1" fill="#fbf8f1"/><rect x="17" y="17" width="1" height="1" fill="#ddd5c3"/><rect x="18" y="17" width="2" height="1" fill="#9a87bd"/><rect x="3" y="18" width="3" height="1" fill="#b7a6d2"/><rect x="6" y="18" width="10" height="1" fill="#fbf8f1"/><rect x="16" y="18" width="2" height="1" fill="#ddd5c3"/><rect x="18" y="18" width="3" height="1" fill="#9a87bd"/><rect x="2" y="19" width="5" height="1" fill="#b7a6d2"/><rect x="7" y="19" width="9" height="1" fill="#fbf8f1"/><rect x="16" y="19" width="1" height="1" fill="#ddd5c3"/><rect x="17" y="19" width="5" height="1" fill="#9a87bd"/><rect x="2" y="20" width="5" height="1" fill="#b7a6d2"/><rect x="7" y="20" width="8" height="1" fill="#fbf8f1"/><rect x="15" y="20" width="2" height="1" fill="#ddd5c3"/><rect x="17" y="20" width="5" height="1" fill="#9a87bd"/><rect x="1" y="21" width="7" height="1" fill="#b7a6d2"/><rect x="8" y="21" width="6" height="1" fill="#fbf8f1"/><rect x="14" y="21" width="2" height="1" fill="#ddd5c3"/><rect x="16" y="21" width="1" height="1" fill="#b7a6d2"/><rect x="17" y="21" width="6" height="1" fill="#9a87bd"/><rect x="1" y="22" width="8" height="1" fill="#b7a6d2"/><rect x="9" y="22" width="4" height="1" fill="#fbf8f1"/><rect x="13" y="22" width="2" height="1" fill="#ddd5c3"/><rect x="15" y="22" width="2" height="1" fill="#b7a6d2"/><rect x="17" y="22" width="6" height="1" fill="#9a87bd"/><rect x="1" y="23" width="9" height="1" fill="#b7a6d2"/><rect x="10" y="23" width="2" height="1" fill="#fbf8f1"/><rect x="12" y="23" width="2" height="1" fill="#ddd5c3"/><rect x="14" y="23" width="3" height="1" fill="#b7a6d2"/><rect x="17" y="23" width="6" height="1" fill="#9a87bd"/><rect x="1" y="24" width="16" height="1" fill="#b7a6d2"/><rect x="17" y="24" width="6" height="1" fill="#9a87bd"/><rect x="1" y="25" width="16" height="1" fill="#b7a6d2"/><rect x="17" y="25" width="6" height="1" fill="#9a87bd"/></symbol><symbol id="spr-elder-angry" viewBox="0 0 24 26" shape-rendering="crispEdges"><rect x="7" y="8" width="2" height="1" fill="#a39a88"/><rect x="15" y="8" width="2" height="1" fill="#a39a88"/><rect x="8" y="9" width="3" height="1" fill="#a39a88"/><rect x="13" y="9" width="3" height="1" fill="#a39a88"/><rect x="9" y="10" width="1" height="1" fill="#29251e"/><rect x="14" y="10" width="1" height="1" fill="#29251e"/><rect x="9" y="11" width="1" height="1" fill="#29251e"/><rect x="14" y="11" width="1" height="1" fill="#29251e"/></symbol><symbol id="spr-elder-talk" viewBox="0 0 24 26" shape-rendering="crispEdges"><rect x="7" y="8" width="2" height="1" fill="#a39a88"/><rect x="15" y="8" width="2" height="1" fill="#a39a88"/><rect x="8" y="9" width="3" height="1" fill="#a39a88"/><rect x="13" y="9" width="3" height="1" fill="#a39a88"/><rect x="9" y="10" width="1" height="1" fill="#29251e"/><rect x="14" y="10" width="1" height="1" fill="#29251e"/><rect x="9" y="11" width="1" height="1" fill="#29251e"/><rect x="14" y="11" width="1" height="1" fill="#29251e"/><rect x="11" y="13" width="2" height="1" fill="#9c5a4a"/><rect x="10" y="14" width="1" height="1" fill="#9c5a4a"/><rect x="11" y="14" width="2" height="1" fill="#29251e"/><rect x="13" y="14" width="1" height="1" fill="#9c5a4a"/><rect x="11" y="15" width="2" height="1" fill="#9c5a4a"/></symbol><symbol id="spr-chest" viewBox="0 0 16 8" shape-rendering="crispEdges"><rect x="2" y="0" width="12" height="1" fill="#7d6030"/><rect x="1" y="1" width="1" height="1" fill="#7d6030"/><rect x="2" y="1" width="12" height="1" fill="#9c7a3c"/><rect x="14" y="1" width="1" height="1" fill="#7d6030"/><rect x="0" y="2" width="1" height="1" fill="#7d6030"/><rect x="1" y="2" width="14" height="1" fill="#9c7a3c"/><rect x="15" y="2" width="1" height="1" fill="#7d6030"/><rect x="0" y="3" width="7" height="1" fill="#7d6030"/><rect x="7" y="3" width="2" height="1" fill="#d6ae55"/><rect x="9" y="3" width="7" height="1" fill="#7d6030"/><rect x="0" y="4" width="7" height="1" fill="#3d382f"/><rect x="7" y="4" width="2" height="1" fill="#b38f3d"/><rect x="9" y="4" width="7" height="1" fill="#3d382f"/><rect x="0" y="5" width="7" height="1" fill="#9c7a3c"/><rect x="7" y="5" width="2" height="1" fill="#d6ae55"/><rect x="9" y="5" width="7" height="1" fill="#9c7a3c"/><rect x="0" y="6" width="16" height="1" fill="#9c7a3c"/><rect x="0" y="7" width="16" height="1" fill="#7d6030"/></symbol><symbol id="spr-chest-open" viewBox="0 0 16 8" shape-rendering="crispEdges"><rect x="1" y="0" width="14" height="1" fill="#7d6030"/><rect x="0" y="1" width="1" height="1" fill="#7d6030"/><rect x="1" y="1" width="14" height="1" fill="#29251e"/><rect x="15" y="1" width="1" height="1" fill="#7d6030"/><rect x="0" y="2" width="1" height="1" fill="#7d6030"/><rect x="1" y="2" width="13" height="1" fill="#d6ae55"/><rect x="14" y="2" width="1" height="1" fill="#b38f3d"/><rect x="15" y="2" width="1" height="1" fill="#7d6030"/><rect x="0" y="3" width="16" height="1" fill="#7d6030"/><rect x="0" y="4" width="7" height="1" fill="#3d382f"/><rect x="7" y="4" width="2" height="1" fill="#b38f3d"/><rect x="9" y="4" width="7" height="1" fill="#3d382f"/><rect x="0" y="5" width="7" height="1" fill="#9c7a3c"/><rect x="7" y="5" width="2" height="1" fill="#d6ae55"/><rect x="9" y="5" width="7" height="1" fill="#9c7a3c"/><rect x="0" y="6" width="16" height="1" fill="#9c7a3c"/><rect x="0" y="7" width="16" height="1" fill="#7d6030"/></symbol><symbol id="spr-swordsman-calm" viewBox="0 0 24 26" shape-rendering="crispEdges"><rect x="9" y="11" width="1" height="1" fill="#29251e"/><rect x="14" y="11" width="1" height="1" fill="#29251e"/><rect x="9" y="12" width="1" height="1" fill="#29251e"/><rect x="14" y="12" width="1" height="1" fill="#29251e"/><rect x="7" y="13" width="1" height="1" fill="#e3a99c"/><rect x="16" y="13" width="1" height="1" fill="#e3a99c"/><rect x="12" y="14" width="1" height="1" fill="#9c5a4a"/></symbol><symbol id="spr-mage-calm" viewBox="0 0 24 32" shape-rendering="crispEdges"><rect x="9" y="17" width="1" height="1" fill="#29251e"/><rect x="14" y="17" width="1" height="1" fill="#29251e"/><rect x="9" y="18" width="1" height="1" fill="#29251e"/><rect x="14" y="18" width="1" height="1" fill="#29251e"/><rect x="7" y="19" width="1" height="1" fill="#e3a99c"/><rect x="16" y="19" width="1" height="1" fill="#e3a99c"/><rect x="11" y="20" width="1" height="1" fill="#9c5a4a"/></symbol></svg>
 <!-- /case:psb -->
+      </div>
+      <div class="case-slot" data-case="ux" hidden>
+      <!-- case:ux -->
+<nav class="rail" data-rail="ux" aria-label="Содержание кейса"><a href="#u-overview"><i></i><span>Обзор</span></a><a href="#u-screens"><i></i><span>Экраны</span></a><a href="#u-process" class="part"><i></i><span>Как я работал</span></a><a href="#u-onboarding" class="part"><i></i><span>Первый вход</span></a><a href="#u-mechanics"><i></i><span>Механики и учебник</span></a><a href="#u-gamification"><i></i><span>Спокойная геймификация</span></a><a href="#u-platform"><i></i><span>Платформа и фидбэк</span></a><a href="#u-metrics" class="part"><i></i><span>Живые метрики</span></a><a href="#u-community"><i></i><span>Реакция сообщества</span></a><a href="#u-outcome" class="part"><i></i><span>Выводы</span></a></nav>
+<div class="cs">
+<section class="ch" id="u-overview">
+  <div class="kpi" data-play><div class="box"><b><span data-count-from="0">83</span>%</b><p>Доходят до 10+ вопросов</p><span>было 62% до редизайна входа</span></div><div class="box"><b>10 011</b><p>Ответов в продакшене</p><span>78% верных по 1 164 вопросам</span></div><div class="box"><b><span data-count-from="0">47</span>%</b><p>Возвращаются на 2+ дня</p><span>93 из 198 активных без пуш-спама</span></div><div class="box"><b>0 ₽</b><p>На сервера и рекламу</p><span>282 пользователя органически</span></div></div>
+  <p class="aside">Живые данные из продакшена на декабрь 2026: 123 активных пользователя за 30 дней, 25 тем, 174 урока и 1 586 вопросов.</p>
+  <div class="intro"><div><p class="kick">Вступление</p><div class="prose"><p>Всё началось с личной боли: когда готовишься к собеседованиям или хочешь подтянуть базу по UX, гайдлайнам и Figma, приходится перечитывать десятки статей NN/g, Apple HIG, Material 3 и W3C. Читать их полезно, но без практики теория выветривается через неделю.</p><p>Самую первую, сырую версию я собрал как быстрый эксперимент: бот с текстовыми тестами в стиле урезанного Duolingo. При выходе из приложения прогресс серии сбрасывался, обучения не было, обратной связи тоже. Первые 64 пользователя показали, что идея живая, но продукт сырой: люди застревали в одной теме и бросали сессию на середине.</p><p>Дальше началась методичная продуктовая работа, причём полностью в AI-native формате, без единого макета в Figma. Я советовался с дизайн-сообществом, разбирал мнения пользователей, сверял каждый урок с авторитетными первоисточниками и шаг за шагом довёл тренажёр до релиза 2.0 с Claude и Antigravity.</p></div></div><aside class="box about">
+    <div><p class="kick">Отряд</p><p class="team"><span class="ava"><img src="img/tools/team-swordsman.svg" alt="" /></span>Solo 0→1, полностью AI-native</p></div>
+    <div><p class="kick">Проект</p><p>EdTech, B2C, Telegram Mini App, Продукт 2026</p></div>
+    <div><p class="kick">Инструменты</p><p class="tools"><span><img src="img/tools/claude.svg" alt="" />Claude</span><span><img src="img/tools/antigravity.svg" alt="" />Antigravity</span></p></div>
+  </aside></div>
+  <div class="qs"><h3 class="sub">Проблемы и решения</h3><ol><li><a class="box qc" href="#u-onboarding"><span class="qn">Решение 1</span><b>Первый вход и навигация</b><span class="qk">Было</span><span class="was">Всех кидало в одну тему, 38% бросали сессию, до Figma доходили единицы</span><span class="qk">Стало</span><span class="now">Разминка, Маршрут дизайнера и радар навыков подняли доходимость до 83%</span></a></li><li><a class="box qc" href="#u-mechanics"><span class="qn">Решение 2</span><b>Механики и учебник</b><span class="qk">Было</span><span class="was">Текстовые тесты «А/Б/В» без объяснения теории и примеров интерфейсов</span><span class="qk">Стало</span><span class="now">8 интерактивных механик на кодовых макетах и 174 урока со ссылками на первоисточники</span></a></li><li><a class="box qc" href="#u-gamification"><span class="qn">Решение 3</span><b>Спокойная геймификация</b><span class="qk">Было</span><span class="was">Риск перегрузить обучение жизнями, лигами и тревожными стриками</span><span class="qk">Стало</span><span class="now">Интервальное повторение, радар навыков и мягкая заморозка стрика с Кеглем</span></a></li><li><a class="box qc" href="#u-platform"><span class="qn">Решение 4</span><b>Платформа и фидбэк</b><span class="qk">Было</span><span class="was">Пользователи писали боту в чат, шеринг на iOS обрезал карточки, ошибки копились</span><span class="qk">Стало</span><span class="now">Видео-подсказка на старте, нативный шеринг на iOS и игровой репорт ошибок</span></a></li></ol></div>
+</section>
+<section class="ch" id="u-screens">
+  <div class="ux-car" data-car>
+    <div class="ux-car-h"><h2>Ключевые экраны</h2>
+    <p class="lead">Интерфейс работает внутри нативной оболочки Telegram, подстраивается под системную тему и держит фокус на практике.</p></div>
+    <div class="ux-car-nav"><button type="button" data-car-prev aria-label="Назад">‹</button><button type="button" data-car-next aria-label="Дальше">›</button></div>
+    <div class="ux-car-track" data-car-track><figure><div class="ph"><img class="body" src="img/iphone-17-pro.webp" alt="" /><div class="screen"><img src="img/ux-trainer/real-home-dark.jpg" alt="Главная и маршрут" loading="lazy" decoding="async" /></div></div><figcaption>Главная и маршрут</figcaption></figure><figure><div class="ph"><img class="body" src="img/iphone-17-pro.webp" alt="" /><div class="screen"><img src="img/ux-trainer/real-home-light.jpg" alt="Светлая тема Telegram" loading="lazy" decoding="async" /></div></div><figcaption>Светлая тема Telegram</figcaption></figure><figure><div class="ph"><img class="body" src="img/iphone-17-pro.webp" alt="" /><div class="screen"><img src="img/ux-trainer/real-match.jpg" alt="Механика сопоставления" loading="lazy" decoding="async" /></div></div><figcaption>Механика сопоставления</figcaption></figure><figure><div class="ph"><img class="body" src="img/iphone-17-pro.webp" alt="" /><div class="screen ux-tg-light"><div class="ux-tg-lbar" aria-hidden="true"><span>‹ Back</span><span>⌄ •••</span></div><img class="ux-tg-limg" src="img/ux-trainer/hotspot.png" alt="Задание на макете" loading="lazy" decoding="async" /></div></div><figcaption>Задание на макете</figcaption></figure><figure><div class="ph"><img class="body" src="img/iphone-17-pro.webp" alt="" /><div class="screen ux-tg-light"><div class="ux-tg-lbar" aria-hidden="true"><span>‹ Back</span><span>⌄ •••</span></div><img class="ux-tg-limg" src="img/ux-trainer/lesson.png" alt="Урок из учебника" loading="lazy" decoding="async" /></div></div><figcaption>Урок из учебника</figcaption></figure><figure><div class="ph"><img class="body" src="img/iphone-17-pro.webp" alt="" /><div class="screen ux-tg-light"><div class="ux-tg-lbar" aria-hidden="true"><span>‹ Back</span><span>⌄ •••</span></div><img class="ux-tg-limg" src="img/ux-trainer/result.png" alt="Итоги и рекомендация" loading="lazy" decoding="async" /></div></div><figcaption>Итоги и рекомендация</figcaption></figure></div>
+  </div>
+  <div class="kit"><p>Весь тренажёр работает в Telegram бесплатно и без рекламы. Попробовать можно прямо в шапке выше или в самом боте.</p><div class="kit-links"><a class="btn gold" href="https://t.me/uxuitrainer_bot" target="_blank" rel="noopener">Открыть в Telegram</a><a class="btn" href="https://vc.ru/design/3292315-besplatnyj-ux-trenazhor-v-telegram" target="_blank" rel="noopener">Статья на VC</a></div></div>
+</section>
+<section class="ch" id="u-process">
+  <h2>Как я работал</h2>
+  <p class="lead">Полностью AI-native процесс без Figma: методичные итерации по живым данным, регулярный диалог с аудиторией и опора на профильные первоисточники.</p>
+  <div class="grid two"><div class="box tile"><p class="n">01</p><h3>Сначала в прод, потом выводы</h3><p>Запустил сырой MVP, подключил встроенную аналитику ответов и принимал решения по реальной воронке, а не по догадкам.</p></div><div class="box tile"><p class="n">02</p><h3>Методичная работа с аудиторией и ИИ</h3><p>Проектировал флоу, крайние состояния и визуальный язык сразу в коде с Claude и Antigravity. Регулярно советовался с пользователями, собирал критику в личке и сверял решения с NN/g, Apple HIG, Material 3 и W3C.</p></div><div class="box tile"><p class="n">03</p><h3>Автопроверки качества контента</h3><p>Настроил автоматические проверки: они не пропустят вопрос без ссылки на первоисточник, следят за расстоянием между кликабельными зонами и запрещают повторять картинки из урока в вопросах на закрепление.</p></div><div class="box tile"><p class="n">04</p><h3>Нулевой бюджет как ограничение</h3><p>Приложение, бот, база и напоминания работают на бесплатном облачном тарифе. Это заставило делать архитектуру лёгкой и быстрой.</p></div></div>
+</section>
+<section class="ch sol" id="u-onboarding">
+  <p class="kick">Решение 1 из 4</p><h2>Первый вход и навигация</h2>
+  <p class="lead">Сломал «эффект туннеля» на старте и поднял доходимость первой сессии с 62% до 83%.</p>
+  <div class="ps"><div class="box ps-was"><p class="kick">Проблема</p><div class="prose"><p>Первый замер через 4 дня после запуска (22 октября, 64 пользователя без рекламы) показал проблему входа. Кнопка «Начать» вела всех в «Эвристики Нильсена»: 36 из 45 ответивших прошли её, а до тем по Figma дошли всего 2 или 3 человека.</p><p>Около трети начавших (38%) бросали первую сессию до 10-го вопроса, к тому же при закрытии приложения прогресс серии терялся.</p></div></div><div class="box ps-now"><p class="kick">Решение</p><div class="prose"><p>Сначала сохранил состояние сессии при выходе и заменил старт на визуальную «Разминку» (10 заданий: 4 UX, 3 гайдлайны, 3 Figma) с персональной рекомендацией слабой темы.</p><p>В релизе 2.0 разделил два сценария входа: 5-ступенчатый «Маршрут дизайнера» на канвасе в духе Figma для новичков и диагностику уровня с 6-осевым радаром для опытных.</p></div></div></div>
+  <div class="duo"><div class="duo-m"><div class="pair"><figure><figcaption>Тёмная тема Telegram</figcaption><div class="ph"><img class="body" src="img/iphone-17-pro.webp" alt="" /><div class="screen"><img src="img/ux-trainer/real-home-dark.jpg" alt="Тёмная тема Telegram" loading="lazy" decoding="async" /></div></div></figure><figure><figcaption>Светлая тема Telegram</figcaption><div class="ph"><img class="body" src="img/iphone-17-pro.webp" alt="" /><div class="screen"><img src="img/ux-trainer/real-home-light.jpg" alt="Светлая тема Telegram" loading="lazy" decoding="async" /></div></div></figure></div></div><ul class="changes" aria-label="Было и стало"><li><span class="ch-k">Первая сессия</span><p class="ch-now">Разминка по всем разделам, затем Маршрут и диагностика</p><p class="ch-was"><span>Было:</span> Всех бросало в «Эвристики Нильсена»</p></li><li><span class="ch-k">Выход из приложения</span><p class="ch-now">Состояние сохраняется, можно продолжить с того же вопроса</p><p class="ch-was"><span>Было:</span> Прогресс незавершённой серии сбрасывался</p></li><li><span class="ch-k">Темы по Figma</span><p class="ch-now">120 человек в Автолейауте и 94 в Компонентах</p><p class="ch-was"><span>Было:</span> Доходили 2 или 3 человека из 45</p></li><li><span class="ch-k">Гайдлайны</span><p class="ch-now">131 в WCAG, 121 в Material 3 и 118 в Apple HIG</p><p class="ch-was"><span>Было:</span> 7 или 8 человек на старте</p></li></ul></div>
+  <div class="vars"><p class="kick">Варианты входа</p><div class="grid three"><div class="box tile var-text"><span class="var-tag">Отказался</span><h3>Каталог из 25 тем на главной</h3><p>Паралич выбора: новички не понимают, с чего начать, и всё равно открывают первую карточку.</p></div><div class="box tile var-text"><span class="var-tag">Отказался</span><h3>Обязательный опросник при входе</h3><p>Лишнее трение до первой пользы: часть людей закрывает бота, так и не дойдя до заданий.</p></div><div class="box tile var-text yes"><span class="var-tag">Выбрал</span><h3>Маршрут и быстрая диагностика</h3><p>Новичок сразу видит понятный путь, а опытный дизайнер за 3 минуты находит пробелы на радаре.</p></div></div></div>
+  <div class="box outcome"><p class="kick">Результат в проде</p><p>Доходимость до 10+ ответов выросла с 62% до 83% по всей базе (а среди тех, кто пришёл после редизайна, почти до 90%).</p><div class="nums"><div><b>83%</b><span>дошли до 10+ ответов, было 62%</span></div><div><b>120</b><span>занимались в Автолейауте, было 2</span></div><div><b>131</b><span>занимались в WCAG, было 8</span></div></div></div>
+</section>
+<section class="ch sol" id="u-mechanics">
+  <p class="kick">Решение 2 из 4</p><h2>8 механик на макетах и Учебник</h2>
+  <p class="lead">Ушёл от текстовых тестов «А/Б/В» к практике на кодовых вайрфреймах со ссылками на первоисточники.</p>
+  <div class="ps"><div class="box ps-was"><p class="kick">Проблема</p><div class="prose"><p>В первой версии все вопросы были чисто текстовыми. В реальной работе дизайнер не угадывает определения терминов, а глазами находит ошибки в интерфейсе.</p><p>После ошибки человек не получал системного объяснения и не знал, какую тему почитать, чтобы закрыть пробел.</p></div></div><div class="box ps-now"><p class="kick">Решение</p><div class="prose"><p>Собрал 8 интерактивных механик: выбор макета A/B и 2×2, «тапни на проблему», «найди все ошибки», порядок шагов, множественный выбор, слайдер и сопоставление пар.</p><p>Добавил Учебник на 174 урока с блоками «Так себе / Лучше» и ссылками на NN/g, Apple HIG, Material 3, W3C и Figma Help. Все иллюстрации рисуются кодом и сами подстраиваются под тему Telegram.</p></div></div></div>
+  <div class="duo"><div class="duo-m"><div class="pair"><figure><figcaption>Сопоставление пар</figcaption><div class="ph"><img class="body" src="img/iphone-17-pro.webp" alt="" /><div class="screen"><img src="img/ux-trainer/real-match.jpg" alt="Сопоставление пар" loading="lazy" decoding="async" /></div></div></figure><figure><figcaption>Сравнение макетов A/B</figcaption><div class="ph"><img class="body" src="img/iphone-17-pro.webp" alt="" /><div class="screen ux-tg-light"><div class="ux-tg-lbar" aria-hidden="true"><span>‹ Back</span><span>⌄ •••</span></div><img class="ux-tg-limg" src="img/ux-trainer/ab.png" alt="Сравнение макетов A/B" loading="lazy" decoding="async" /></div></div></figure></div></div><ul class="changes" aria-label="Было и стало"><li><span class="ch-k">Формат заданий</span><p class="ch-now">8 интерактивных механик на живых макетах</p><p class="ch-was"><span>Было:</span> Только текстовые варианты ответа</p></li><li><span class="ch-k">Графика макетов</span><p class="ch-now">Лёгкие кодовые макеты с нативными цветами Telegram</p><p class="ch-was"><span>Было:</span> Риск тяжёлых PNG и дублей под тёмную тему</p></li><li><span class="ch-k">Теория и разбор</span><p class="ch-now">174 урока, разбор после ответа и переход в урок из ошибки</p><p class="ch-was"><span>Было:</span> Нет уроков и ссылок после ответа</p></li><li><span class="ch-k">Контроль качества</span><p class="ch-now">Автопроверки следят за ссылками, зонами тапа и уникальностью картинок</p><p class="ch-was"><span>Было:</span> Ручная проверка формулировок</p></li></ul></div>
+  <div class="vars"><p class="kick">Как делать контент и макеты</p><div class="grid three"><div class="box tile var-text"><span class="var-tag">Отказался</span><h3>Рисовать сотни PNG вручную</h3><p>Долгая загрузка в Telegram, двойная поддержка светлой и тёмной темы и сложные правки.</p></div><div class="box tile var-text"><span class="var-tag">Отказался</span><h3>Генерировать вопросы на лету ИИ</h3><p>Риск галлюцинаций в теории и невозможность гарантировать реальный первоисточник.</p></div><div class="box tile var-text yes"><span class="var-tag">Выбрал</span><h3>Кодовые макеты и выверенная база</h3><p>Мгновенная загрузка, нативная адаптация под тему и 100% проверка всех ссылок.</p></div></div></div>
+  <div class="box outcome"><p class="kick">Результат в проде</p><p>Пользователи дали 10 011 ответов по 1 164 уникальным вопросам со средней точностью 78%: баланс сложности держит интерес и не демотивирует.</p><div class="nums"><div><b>10 011</b><span>ответов в базе</span></div><div><b>78%</b><span>средняя точность</span></div><div><b>15</b><span>пришли с шеринга одного урока</span></div></div></div>
+</section>
+<section class="ch sol" id="u-gamification">
+  <p class="kick">Решение 3 из 4</p><h2>Спокойная геймификация без шума</h2>
+  <p class="lead">Осознанно отказался от жизней, лиг и тревожных пушей, чтобы беречь рабочую память во время учёбы.</p>
+  <div class="ps"><div class="box ps-was"><p class="kick">Проблема</p><div class="prose"><p>Образовательные приложения часто копируют Duolingo: сердечки-жизни, лиги, таймеры и штрафы за пропуск. Но UX-теория сама по себе когнитивно тяжёлая.</p><p>По теории когнитивной нагрузки (John Sweller, NN/g) лишние игровые слои создают постороннюю нагрузку и отбирают ресурс памяти у самого материала. А по теории самодетерминации (Deci и Ryan) и эффекту сверхоправдания внешние награды вытесняют внутреннюю мотивацию.</p></div></div><div class="box ps-now"><p class="kick">Решение</p><div class="prose"><p>Оставил только механики, которые поддерживают компетентность и автономию: интервальное повторение (1, 3 и 7 дней), 6-осевой радар навыков и мягкую заморозку стрика.</p><p>Сделал поиск по учебнику с RU/EN синонимами и исправлением раскладки («ашпьф» превращается в «figma»), а пиксельный кот Кегль даёт тёплую эмоцию вместо наказаний.</p></div></div></div>
+  <div class="duo"><div class="duo-m"><div class="pair"><figure><figcaption>Стрик с заморозкой и Кегль</figcaption><div class="ph"><img class="body" src="img/iphone-17-pro.webp" alt="" /><div class="screen"><img src="img/ux-trainer/real-home-dark.jpg" alt="Стрик с заморозкой и Кегль" loading="lazy" decoding="async" /></div></div></figure><figure><figcaption>Чистый фокус на вопросе</figcaption><div class="ph"><img class="body" src="img/iphone-17-pro.webp" alt="" /><div class="screen"><img src="img/ux-trainer/real-quiz.png" alt="Чистый фокус на вопросе" loading="lazy" decoding="async" /></div></div></figure></div></div><ul class="changes" aria-label="Было и стало"><li><span class="ch-k">Ошибки в тесте</span><p class="ch-now">Возврат вопроса через 1, 3 и 7 дней для закрепления</p><p class="ch-was"><span>Было:</span> Штраф жизнями как в играх</p></li><li><span class="ch-k">Оценка уровня</span><p class="ch-now">6-осевой радар реальных навыков по разделам</p><p class="ch-was"><span>Было:</span> Субъективные бейджи и грейды</p></li><li><span class="ch-k">Удержание</span><p class="ch-now">Заморозка стрика и добровольный «Вопрос дня»</p><p class="ch-was"><span>Было:</span> Агрессивные пуши и лиги</p></li><li><span class="ch-k">Поиск в учебнике</span><p class="ch-now">Синонимы RU/EN, правка раскладки и спящий Кегль</p><p class="ch-was"><span>Было:</span> Листание списков вручную</p></li></ul></div>
+  <div class="vars"><p class="kick">Выбор игровых механик</p><div class="grid three"><div class="box tile var-text"><span class="var-tag">Отказался</span><h3>Жизни, лиги и лидерборды</h3><p>Наказывают за ошибки, хотя в обучении ошибка даёт главный рост, и демотивируют новичков.</p></div><div class="box tile var-text"><span class="var-tag">Отказался</span><h3>Выдавать грейд Junior / Middle / Senior</h3><p>Короткий тест не может честно оценить грейд, а ложный ярлык подрывает доверие к продукту.</p></div><div class="box tile var-text yes"><span class="var-tag">Выбрал</span><h3>Радар, повторения и мягкий стрик</h3><p>Минимум когнитивного шума и фокус на реальном понимании тем.</p></div></div></div>
+  <div class="box outcome"><p class="kick">Результат в проде</p><p>Почти половина активных пользователей возвращается заниматься снова без единого навязчивого пуша, а 28% сами включили «Вопрос дня».</p><div class="nums"><div><b>47%</b><span>занимаются 2+ дня</span></div><div><b>55</b><span>включили «Вопрос дня»</span></div><div><b>1 281</b><span>ответ прямо в чате</span></div></div></div>
+</section>
+<section class="ch sol" id="u-platform">
+  <p class="kick">Решение 4 из 4</p><h2>Платформа Telegram и фидбэк-контур</h2>
+  <p class="lead">Решил технические грабли Telegram Mini App и встроил игровой репорт ошибок, по которому правки уходят в прод за часы.</p>
+  <div class="ps"><div class="box ps-was"><p class="kick">Проблема</p><div class="prose"><p>Многие пользователи не знают про Mini Apps и пишут боту текстом в чат. На iOS Telegram обрезал карточки шеринга, а после обновлений приложения у части людей ломались открытые сессии.</p><p>На базе в 1 586 вопросов невозможно в одиночку отловить все неточности в формулировках и макетах.</p></div></div><div class="box ps-now"><p class="kick">Решение</p><div class="prose"><p>Сделал короткий видео-гайд прямо из живого интерфейса: он показывает, куда нажать, чтобы открыть тренажёр. Перевёл карточки шеринга на нативный формат фото Telegram, чтобы они не обрезались на iPhone, а тексты сделал гендерно-нейтральными.</p><p>Добавил экран «Сообщить о проблеме» как в играх: он не сбрасывает текущий вопрос и сам прикладывает ответы, устройство и статистику по вопросу. А добровольный донат звёздами показывается только после 3-го теста и не чаще раза в 21 день.</p></div></div></div>
+  <div class="duo"><div class="duo-m"><div class="ux-cmp">
+    <div class="box ux-cmp-card">
+      <p class="kick">Было (как заметил коллега)</p>
+      <div class="ux-wf-stack"><div class="ux-wf bad">
+    <span class="ux-wf-tag">Так себе</span>
+    <span class="ux-wf-lbl">Дата рождения</span>
+    <div class="ux-wf-in"><span></span></div>
+    
+  </div><div class="ux-wf good">
+    <span class="ux-wf-tag">Лучше</span>
+    <span class="ux-wf-lbl">Дата рождения</span>
+    <div class="ux-wf-in foc"><span><i class="ux-caret"></i>ДД.ММ.ГГГГ</span><span class="ux-cal" aria-hidden="true">📅</span></div>
+    <span class="ux-wf-hint">Например, 03.04.1995</span>
+  </div></div>
+      <p class="ux-cmp-note">В верхнем поле не было синего фокуса и каретки: получалось 3 отличия вместо 2, сравнение было нечестным.</p>
+    </div>
+    <div class="box ux-cmp-card yes">
+      <p class="kick">Стало (фикс в тот же день)</p>
+      <div class="ux-wf-stack"><div class="ux-wf bad">
+    <span class="ux-wf-tag">Так себе</span>
+    <span class="ux-wf-lbl">Дата рождения</span>
+    <div class="ux-wf-in foc"><span><i class="ux-caret"></i></span></div>
+    
+  </div><div class="ux-wf good">
+    <span class="ux-wf-tag">Лучше</span>
+    <span class="ux-wf-lbl">Дата рождения</span>
+    <div class="ux-wf-in foc"><span><i class="ux-caret"></i>ДД.ММ.ГГГГ</span><span class="ux-cal" aria-hidden="true">📅</span></div>
+    <span class="ux-wf-hint">Например, 03.04.1995</span>
+  </div></div>
+      <p class="ux-cmp-note">Оба поля в одинаковом фокусе с кареткой: отличаются ровно маска формата и иконка календаря.</p>
+    </div>
+  </div></div><ul class="changes" aria-label="Было и стало"><li><span class="ch-k">Открытие Mini App</span><p class="ch-now">Короткий видео-гайд на старте и подсказка ещё до запуска бота</p><p class="ch-was"><span>Было:</span> Пользователи писали боту в чат и терялись</p></li><li><span class="ch-k">Шеринг на iOS</span><p class="ch-now">Нативная отправка карточек как фото и гендерно-нейтральный текст</p><p class="ch-was"><span>Было:</span> Telegram обрезал карточку у отправителя на iPhone</p></li><li><span class="ch-k">Ошибки в вопросах</span><p class="ch-now">Игровой репорт с полным контекстом и благодарностью после фикса</p><p class="ch-was"><span>Было:</span> Люди молча закрывали спорный вопрос</p></li><li><span class="ch-k">Кейс из лички</span><p class="ch-now">В тот же день выровнял оба поля, оставив ровно маску и календарь</p><p class="ch-was"><span>Было:</span> В «плохом» поле даты не было фокуса и каретки</p></li></ul></div>
+  
+  <div class="box outcome"><p class="kick">Результат в проде</p><p>Приложение стабильно работает на iOS, Android и десктопе за 0 ₽ на сервера, а дизайн-сообщество реально помогает полировать точность каждого макета.</p><div class="nums"><div><b>0 ₽</b><span>на хостинг и базу</span></div><div><b>1 день</b><span>от замечания коллеги до фикса в проде</span></div><div><b>21 день</b><span>пауза между показом доната</span></div></div></div>
+</section>
+<section class="ch" id="u-metrics">
+  <h2>Живые метрики из продакшена</h2>
+  <p class="lead">Сравнение первого замера (22 октября 2026) со свежей сводкой (5 декабря 2026) без единого рубля на рекламу.</p>
+  <div class="grid three"><div class="box tile"><p class="kick">Воронка активации</p><p class="ux-big">282 → 198 → 165</p><p>70% пришедших начинают отвечать, а 83% из них проходят 10+ вопросов (вместо 62% на старте).</p></div><div class="box tile"><p class="kick">Живая активность</p><p class="ux-big">123 за месяц, 47 за неделю</p><p>28 человек занимались сегодня. Всего 10 011 ответов: из них 7 523 в темах Mini App, 1 281 в чате бота и 1 207 в разминке и повторениях.</p></div><div class="box tile"><p class="kick">Слом «эффекта туннеля»</p><p class="ux-big">2 → 120 в Figma</p><p>Вместо одной темы люди равномерно проходят UX, WCAG (131), Material 3 (121), HIG (118) и Автолейаут (120).</p></div></div>
+</section>
+<section class="ch" id="u-community">
+  <h2>Реакция сообщества</h2>
+  <p class="lead">Живые сообщения от коллег-дизайнеров: от разбора деталей до честной поддержки.</p>
+  <div class="grid three"><figure class="box tile ux-quote"><div class="ux-bubble"><p class="ux-bwho">Коллега-дизайнер в личке</p><blockquote>«В верхнем поле даты тогда тоже добавь синий фокус и каретку, иначе получается найди три отличия вместо двух: маска и календарь. Сделай продукт ещё точнее!»</blockquote><span class="ux-btime">20:51</span></div><figcaption>Пофикшено в тот же день: выровнял оба поля, оставив ровно суть эвристики.</figcaption></figure><figure class="box tile ux-quote"><div class="ux-bubble"><p class="ux-bwho">Юрий Ульянцев, дизайн-сообщество</p><blockquote>«Всё ещё смеюсь с кота из-за плоской головы, но приложуха годная»</blockquote><span class="ux-btime">20:48</span></div><figcaption>Пиксельный кот Кегль стал самой запоминающейся деталью тренажёра.</figcaption></figure><figure class="box tile ux-quote"><div class="ux-bubble"><p class="ux-bwho">Пользователь про донат</p><blockquote>«Я б задонатил. Но сам безработный»</blockquote><span class="ux-btime">22:53</span></div><figcaption>Лучшее подтверждение, почему проект остаётся бесплатным и без рекламы навсегда.</figcaption></figure></div>
+</section>
+<section class="ch" id="u-outcome">
+  <h2>Опыт, который я получил</h2>
+  <div class="prose"><p>Полностью AI-native процесс без Figma меняет способ работы над продуктом. ИИ ускоряет рутину и выпуск правок, но качество продукта всё равно держится на методичности: диалоге с аудиторией, изучении первоисточников и проверке решений на живых данных.</p><p>Жёсткие ограничения сделали продукт сильнее. Бюджет 0 ₽ и особенности Telegram Mini App заставили отказаться от тяжёлой графики в пользу кодовых вайрфреймов, а от шумной геймификации в пользу ясной пользы.</p><p>Запущенный продукт учит скромности. Самые ценные инсайты пришли не из головы, а из живой аналитики (эффект туннеля на старте) и точных замечаний коллег-дизайнеров в личке.</p></div>
+  <div class="sub-h"><h3>Что бы я развивал дальше</h3></div>
+  <div class="grid three"><div class="box tile"><h3>Возвращаемость через неделю и месяц</h3><p>Отследить, какая доля новых пользователей после запуска «Маршрута дизайнера» и диагностики продолжает заниматься спустя 7 и 30 дней.</p></div><div class="box tile"><h3>Короткие сценарные симуляции</h3><p>Пойти дальше одиночных вопросов и добавить мини-кейсы: например, провести короткое интервью или починить форму с тёмными паттернами.</p></div><div class="box tile"><h3>Английская версия тренажёра</h3><p>Контент и кодовые макеты уже структурированы так, что проект можно масштабировать на международное дизайн-сообщество.</p></div></div>
+</section>
+</div>
+<!-- /case:ux -->
+      </div>
     </div>
   </div>
 </div>
@@ -5159,6 +5698,257 @@
       "Сравнить переворот карты с блоком данных под ней. Участникам старшей возрастной группы переворот, похоже, давался сложнее, особенно тем, у кого ПСБ единственный банк.": "Compare flipping the card with a block of details under it. Older participants seemed to find the flip harder, especially those whose only bank is PSB.",
       "Часть участников по пути первым делом цепляла плитки предложений. Можно ослабить их визуальный вес и проверить это в следующих итерациях.": "Along the way, some participants went for the offer tiles first. Their visual weight could be toned down and tested in the next iterations.",
       // /case:psb
+      // case:ux
+      "Содержание кейса": "Case contents",
+      "Обзор": "Overview",
+      "Экраны": "Screens",
+      "Как я работал": "How I worked",
+      "Первый вход": "First session",
+      "Механики и учебник": "Mechanics and lessons",
+      "Спокойная геймификация": "Calm gamification",
+      "Платформа и фидбэк": "Platform and feedback",
+      "Живые метрики": "Live metrics",
+      "Реакция сообщества": "Community feedback",
+      "Выводы": "Takeaways",
+      "Доходят до 10+ вопросов": "Reach 10+ questions",
+      "было 62% до редизайна входа": "up from 62% before onboarding redesign",
+      "10 011": "10,011",
+      "Ответов в продакшене": "Live answers submitted",
+      "78% верных по 1 164 вопросам": "78% accuracy across 1,164 questions",
+      "Возвращаются на 2+ дня": "Return on day 2+",
+      "93 из 198 активных без пуш-спама": "93 of 198 active users, zero push spam",
+      "0 ₽": "$0",
+      "На сервера и рекламу": "Server and ad spend",
+      "282 пользователя органически": "282 organic users, zero paid ads",
+      "Решение 1": "Solution 1",
+      "Первый вход и навигация": "First session and navigation",
+      "Было": "Before",
+      "Всех кидало в одну тему, 38% бросали сессию, до Figma доходили единицы": "Everyone landed in one topic, 38% dropped off, almost nobody reached Figma",
+      "Стало": "After",
+      "Разминка, Маршрут дизайнера и радар навыков подняли доходимость до 83%": "Warmup, Designer Roadmap, and skill radar lifted completion to 83%",
+      "Решение 2": "Solution 2",
+      "Текстовые тесты «А/Б/В» без объяснения теории и примеров интерфейсов": "Text-only quizzes with no theory lessons or real UI examples",
+      "8 интерактивных механик на кодовых макетах и 174 урока со ссылками на первоисточники": "8 interactive UI mechanics on code wireframes and 174 source-backed lessons",
+      "Решение 3": "Solution 3",
+      "Риск перегрузить обучение жизнями, лигами и тревожными стриками": "Risk of overloading learning with hearts, leagues, and streak anxiety",
+      "Интервальное повторение, радар навыков и мягкая заморозка стрика с Кеглем": "Spaced repetition, skill radar, and gentle streak freezes with Kegle",
+      "Решение 4": "Solution 4",
+      "Пользователи писали боту в чат, шеринг на iOS обрезал карточки, ошибки копились": "Users messaged the bot chat, iOS cropped share cards, bugs went unreported",
+      "Видео-подсказка на старте, нативный шеринг на iOS и игровой репорт ошибок": "Start video guide, native iOS sharing, and an in-app bug report loop",
+      "Живые данные из продакшена на декабрь 2026: 123 активных пользователя за 30 дней, 25 тем, 174 урока и 1 586 вопросов.": "Live production metrics (Dec 2026): 123 active users in 30 days, 25 topics, 174 lessons, and 1,586 questions.",
+      "Вступление": "Intro",
+      "Всё началось с личной боли: когда готовишься к собеседованиям или хочешь подтянуть базу по UX, гайдлайнам и Figma, приходится перечитывать десятки статей NN/g, Apple HIG, Material 3 и W3C. Читать их полезно, но без практики теория выветривается через неделю.": "It started with a personal frustration: prepping for interviews or brushing up on UX fundamentals, guidelines, and Figma means rereading dozens of articles from NN/g, Apple HIG, Material 3, and W3C. Reading helps, but without practice the theory fades in a week.",
+      "Самую первую, сырую версию я собрал как быстрый эксперимент: бот с текстовыми тестами в стиле урезанного Duolingo. При выходе из приложения прогресс серии сбрасывался, обучения не было, обратной связи тоже. Первые 64 пользователя показали, что идея живая, но продукт сырой: люди застревали в одной теме и бросали сессию на середине.": "I built the very first rough version as a quick experiment: a text-only quiz bot that felt like a stripped-down Duolingo. Closing the app wiped session progress, there were no lessons, and no way to report mistakes. The first 64 users proved real demand, yet people got stuck in one topic and dropped off halfway through.",
+      "Дальше началась методичная продуктовая работа, причём полностью в AI-native формате, без единого макета в Figma. Я советовался с дизайн-сообществом, разбирал мнения пользователей, сверял каждый урок с авторитетными первоисточниками и шаг за шагом довёл тренажёр до релиза 2.0 с Claude и Antigravity.": "What followed was methodical product work, fully AI-native with zero Figma mockups. I consulted the design community, dug into user feedback, cross-checked every lesson against primary sources, and iteratively grew the trainer to v2.0 with Claude and Antigravity.",
+      "Отряд": "Party",
+      "Solo 0→1, полностью AI-native": "Solo 0→1, fully AI-native",
+      "Проект": "Project",
+      "EdTech, B2C, Telegram Mini App, Продукт 2026": "EdTech, B2C, Telegram Mini App, Shipped 2026",
+      "Инструменты": "Tools",
+      "Проблемы и решения": "Problems and solutions",
+      "Ключевые экраны": "Key screens",
+      "Интерфейс работает внутри нативной оболочки Telegram, подстраивается под системную тему и держит фокус на практике.": "The interface lives inside native Telegram chrome, adapts to the system theme, and keeps focus on practice.",
+      "Назад": "Previous",
+      "Дальше": "Next",
+      "Главная и маршрут": "Home and roadmap",
+      "Светлая тема Telegram": "Telegram light theme",
+      "Механика сопоставления": "Matching pairs mechanic",
+      "Задание на макете": "Hotspot UI task",
+      "Урок из учебника": "Textbook lesson",
+      "Итоги и рекомендация": "Results and next topic",
+      "Весь тренажёр работает в Telegram бесплатно и без рекламы. Попробовать можно прямо в шапке выше или в самом боте.": "The entire trainer runs free in Telegram with zero ads. Try it live in the hero above or open the bot directly.",
+      "Открыть в Telegram": "Open in Telegram",
+      "Статья на VC": "Read VC.ru article",
+      "Полностью AI-native процесс без Figma: методичные итерации по живым данным, регулярный диалог с аудиторией и опора на профильные первоисточники.": "A fully AI-native workflow without Figma: methodical iterations driven by live data, ongoing dialogue with the design community, and primary-source verification.",
+      "Сначала в прод, потом выводы": "Ship first, measure users",
+      "Запустил сырой MVP, подключил встроенную аналитику ответов и принимал решения по реальной воронке, а не по догадкам.": "Launched a rough MVP, wired built-in answer analytics, and made product calls from real funnel data rather than guesses.",
+      "Методичная работа с аудиторией и ИИ": "Methodical work with users and AI",
+      "Проектировал флоу, крайние состояния и визуальный язык сразу в коде с Claude и Antigravity. Регулярно советовался с пользователями, собирал критику в личке и сверял решения с NN/g, Apple HIG, Material 3 и W3C.": "Designed flows, edge states, and UI directly in code with Claude and Antigravity. Regularly consulted users, gathered candid critiques in DMs, and checked every decision against NN/g, Apple HIG, Material 3, and W3C.",
+      "Автопроверки качества контента": "Automated content quality gates",
+      "Настроил автоматические проверки: они не пропустят вопрос без ссылки на первоисточник, следят за расстоянием между кликабельными зонами и запрещают повторять картинки из урока в вопросах на закрепление.": "Set up automated checks that block questions without primary sources, verify tap-zone spacing, and prevent lesson images from repeating in practice questions.",
+      "Нулевой бюджет как ограничение": "Zero budget as a design constraint",
+      "Приложение, бот, база и напоминания работают на бесплатном облачном тарифе. Это заставило делать архитектуру лёгкой и быстрой.": "Mini App, bot, database, and reminders all run on a free cloud tier, forcing a lean and fast architecture.",
+      "Тёмная тема Telegram": "Telegram dark theme",
+      "дошли до 10+ ответов, было 62%": "reached 10+ answers, was 62%",
+      "занимались в Автолейауте, было 2": "practiced Auto Layout, was 2",
+      "занимались в WCAG, было 8": "practiced WCAG, was 8",
+      "Решение 1 из 4": "Solution 1 of 4",
+      "Сломал «эффект туннеля» на старте и поднял доходимость первой сессии с 62% до 83%.": "Broke the first-session tunnel effect and lifted completion from 62% to 83%.",
+      "Проблема": "Problem",
+      "Первый замер через 4 дня после запуска (22 октября, 64 пользователя без рекламы) показал проблему входа. Кнопка «Начать» вела всех в «Эвристики Нильсена»: 36 из 45 ответивших прошли её, а до тем по Figma дошли всего 2 или 3 человека.": "The first baseline 4 days after launch (Oct 22, 64 organic users) exposed an onboarding bottleneck. The Start button sent everyone into Nielsen Heuristics: 36 of 45 active users did it, while only 2 to 3 ever reached Figma.",
+      "Около трети начавших (38%) бросали первую сессию до 10-го вопроса, к тому же при закрытии приложения прогресс серии терялся.": "38% dropped off before question 10, and closing the app wiped unfinished session progress.",
+      "Решение": "Solution",
+      "Сначала сохранил состояние сессии при выходе и заменил старт на визуальную «Разминку» (10 заданий: 4 UX, 3 гайдлайны, 3 Figma) с персональной рекомендацией слабой темы.": "First, I persisted unfinished session state and replaced the start with a 10-question visual Warmup (4 UX, 3 guidelines, 3 Figma) plus a weak-topic recommendation.",
+      "В релизе 2.0 разделил два сценария входа: 5-ступенчатый «Маршрут дизайнера» на канвасе в духе Figma для новичков и диагностику уровня с 6-осевым радаром для опытных.": "In v2.0, I split entry into two paths: a 5-stage Figma-canvas Designer Roadmap for structured learning and a 6-axis skill radar diagnostic for experienced designers.",
+      "Было и стало": "Before and after",
+      "Первая сессия": "First session",
+      "Разминка по всем разделам, затем Маршрут и диагностика": "Cross-section Warmup, then Roadmap and level check",
+      "Было:": "Before:",
+      "Всех бросало в «Эвристики Нильсена»": "Everyone sent to Nielsen Heuristics",
+      "Выход из приложения": "App exit",
+      "Состояние сохраняется, можно продолжить с того же вопроса": "Session state persists across app closes",
+      "Прогресс незавершённой серии сбрасывался": "Unfinished session progress was lost",
+      "Темы по Figma": "Figma topics",
+      "120 человек в Автолейауте и 94 в Компонентах": "120 users in Auto Layout and 94 in Components",
+      "Доходили 2 или 3 человека из 45": "Only 2 to 3 of 45 active users reached them",
+      "Гайдлайны": "Guidelines",
+      "131 в WCAG, 121 в Material 3 и 118 в Apple HIG": "131 in WCAG, 121 in Material 3, and 118 in Apple HIG",
+      "7 или 8 человек на старте": "7 to 8 users at baseline",
+      "Варианты входа": "Onboarding options",
+      "Отказался": "Dropped",
+      "Каталог из 25 тем на главной": "Flat catalog of 25 topics",
+      "Паралич выбора: новички не понимают, с чего начать, и всё равно открывают первую карточку.": "Choice overload: beginners do not know where to start and still click the first card.",
+      "Обязательный опросник при входе": "Mandatory entry survey",
+      "Лишнее трение до первой пользы: часть людей закрывает бота, так и не дойдя до заданий.": "Extra friction before first value: users leave before seeing a single task.",
+      "Выбрал": "Chosen",
+      "Маршрут и быстрая диагностика": "Roadmap and level check",
+      "Новичок сразу видит понятный путь, а опытный дизайнер за 3 минуты находит пробелы на радаре.": "Beginners get a clear path while experienced designers spot gaps on the radar in 3 minutes.",
+      "Результат в проде": "Production result",
+      "Доходимость до 10+ ответов выросла с 62% до 83% по всей базе (а среди тех, кто пришёл после редизайна, почти до 90%).": "First-session completion (10+ answers) jumped from 62% to 83% overall, and nearly 90% among users who joined after the redesign.",
+      "Сопоставление пар": "Matching pairs",
+      "Сравнение макетов A/B": "A/B layout comparison",
+      "ответов в базе": "live answers",
+      "средняя точность": "average accuracy",
+      "пришли с шеринга одного урока": "organic joins from one shared lesson",
+      "Решение 2 из 4": "Solution 2 of 4",
+      "8 механик на макетах и Учебник": "8 UI mechanics and Textbook",
+      "Ушёл от текстовых тестов «А/Б/В» к практике на кодовых вайрфреймах со ссылками на первоисточники.": "Replaced text-only quizzes with hands-on code wireframes backed by primary sources.",
+      "В первой версии все вопросы были чисто текстовыми. В реальной работе дизайнер не угадывает определения терминов, а глазами находит ошибки в интерфейсе.": "V1 only had text multiple-choice questions. In real product work, designers spot UI flaws visually rather than memorizing definitions.",
+      "После ошибки человек не получал системного объяснения и не знал, какую тему почитать, чтобы закрыть пробел.": "After a mistake, users had no structured lesson to read and close the knowledge gap.",
+      "Собрал 8 интерактивных механик: выбор макета A/B и 2×2, «тапни на проблему», «найди все ошибки», порядок шагов, множественный выбор, слайдер и сопоставление пар.": "Built 8 interactive mechanics: A/B and 2×2 layout choice, tap the bug, spot all issues, ordering, multi-select, slider, and matching pairs.",
+      "Добавил Учебник на 174 урока с блоками «Так себе / Лучше» и ссылками на NN/g, Apple HIG, Material 3, W3C и Figma Help. Все иллюстрации рисуются кодом и сами подстраиваются под тему Telegram.": "Added a 174-lesson Textbook with Bad vs Better examples and links to NN/g, Apple HIG, Material 3, W3C, and Figma Help. All wireframes render in code and adapt natively to Telegram themes.",
+      "Формат заданий": "Task format",
+      "8 интерактивных механик на живых макетах": "8 interactive mechanics on UI wireframes",
+      "Только текстовые варианты ответа": "Text-only multiple choice",
+      "Графика макетов": "Wireframe assets",
+      "Лёгкие кодовые макеты с нативными цветами Telegram": "Lightweight code wireframes synced to Telegram colors",
+      "Риск тяжёлых PNG и дублей под тёмную тему": "Heavy PNGs duplicated for dark mode",
+      "Теория и разбор": "Theory and review",
+      "174 урока, разбор после ответа и переход в урок из ошибки": "174 lessons, instant review, and direct jump from mistakes",
+      "Нет уроков и ссылок после ответа": "No lessons or source links",
+      "Контроль качества": "Quality control",
+      "Автопроверки следят за ссылками, зонами тапа и уникальностью картинок": "Automated checks verify sources, tap zones, and image uniqueness",
+      "Ручная проверка формулировок": "Manual checks only",
+      "Как делать контент и макеты": "Content and visuals approach",
+      "Рисовать сотни PNG вручную": "Export hundreds of PNGs",
+      "Долгая загрузка в Telegram, двойная поддержка светлой и тёмной темы и сложные правки.": "Slow loading in Telegram, double maintenance for light/dark themes, and painful edits.",
+      "Генерировать вопросы на лету ИИ": "Generate questions on the fly",
+      "Риск галлюцинаций в теории и невозможность гарантировать реальный первоисточник.": "Risk of theory hallucinations and broken or fabricated source citations.",
+      "Кодовые макеты и выверенная база": "Code wireframes and curated library",
+      "Мгновенная загрузка, нативная адаптация под тему и 100% проверка всех ссылок.": "Instant loads, native theme adaptation, and 100% verified citations.",
+      "Пользователи дали 10 011 ответов по 1 164 уникальным вопросам со средней точностью 78%: баланс сложности держит интерес и не демотивирует.": "Users submitted 10,011 answers across 1,164 unique questions at 78% average accuracy, hitting the sweet spot between challenge and progress.",
+      "Стрик с заморозкой и Кегль": "Streak with freeze and Kegle",
+      "Чистый фокус на вопросе": "Distraction-free question",
+      "занимаются 2+ дня": "active 2+ days",
+      "включили «Вопрос дня»": "enabled Question of the Day",
+      "1 281": "1,281",
+      "ответ прямо в чате": "answers directly in chat",
+      "Решение 3 из 4": "Solution 3 of 4",
+      "Спокойная геймификация без шума": "Calm gamification without noise",
+      "Осознанно отказался от жизней, лиг и тревожных пушей, чтобы беречь рабочую память во время учёбы.": "Deliberately skipped hearts, leaderboards, and guilt-trip pushes to protect working memory during learning.",
+      "Образовательные приложения часто копируют Duolingo: сердечки-жизни, лиги, таймеры и штрафы за пропуск. Но UX-теория сама по себе когнитивно тяжёлая.": "Learning apps routinely copy Duolingo with hearts, leagues, timers, and streak penalties. Yet UX theory already carries heavy cognitive load.",
+      "По теории когнитивной нагрузки (John Sweller, NN/g) лишние игровые слои создают постороннюю нагрузку и отбирают ресурс памяти у самого материала. А по теории самодетерминации (Deci и Ryan) и эффекту сверхоправдания внешние награды вытесняют внутреннюю мотивацию.": "Under Cognitive Load Theory (Sweller, NN/g), extra game layers add extraneous load that competes with learning. Under Self-Determination Theory (Deci & Ryan) and the Overjustification Effect, extrinsic rewards erode intrinsic motivation.",
+      "Оставил только механики, которые поддерживают компетентность и автономию: интервальное повторение (1, 3 и 7 дней), 6-осевой радар навыков и мягкую заморозку стрика.": "Kept only mechanics that support competence and autonomy: spaced repetition (1, 3, and 7 days), a 6-axis skill radar, and gentle streak freezes.",
+      "Сделал поиск по учебнику с RU/EN синонимами и исправлением раскладки («ашпьф» превращается в «figma»), а пиксельный кот Кегль даёт тёплую эмоцию вместо наказаний.": "Built textbook search with RU/EN synonyms and keyboard-layout correction, while pixel cat Kegle adds warmth instead of guilt.",
+      "Ошибки в тесте": "Handling mistakes",
+      "Возврат вопроса через 1, 3 и 7 дней для закрепления": "Spaced repetition after 1, 3, and 7 days",
+      "Штраф жизнями как в играх": "Heart penalties like mobile games",
+      "Оценка уровня": "Skill assessment",
+      "6-осевой радар реальных навыков по разделам": "6-axis radar of actual topic mastery",
+      "Субъективные бейджи и грейды": "Subjective badges and titles",
+      "Удержание": "Retention",
+      "Заморозка стрика и добровольный «Вопрос дня»": "Streak freezes and opt-in Question of the Day",
+      "Агрессивные пуши и лиги": "Aggressive pushes and leagues",
+      "Поиск в учебнике": "Textbook search",
+      "Синонимы RU/EN, правка раскладки и спящий Кегль": "RU/EN synonyms, layout fix, and sleeping Kegle",
+      "Листание списков вручную": "Manual scrolling through lists",
+      "Выбор игровых механик": "Gamification choices",
+      "Жизни, лиги и лидерборды": "Hearts, leagues, leaderboards",
+      "Наказывают за ошибки, хотя в обучении ошибка даёт главный рост, и демотивируют новичков.": "Punish mistakes even though errors drive learning, and alienate beginners.",
+      "Выдавать грейд Junior / Middle / Senior": "Assign Junior / Middle / Senior",
+      "Короткий тест не может честно оценить грейд, а ложный ярлык подрывает доверие к продукту.": "A short quiz cannot honestly grade seniority; false labels erode trust.",
+      "Радар, повторения и мягкий стрик": "Radar, spaced repetition, soft streak",
+      "Минимум когнитивного шума и фокус на реальном понимании тем.": "Minimal extraneous load and focus on genuine mastery.",
+      "Почти половина активных пользователей возвращается заниматься снова без единого навязчивого пуша, а 28% сами включили «Вопрос дня».": "Nearly half of active users return on day 2+ with zero push spam, and 28% opted into Question of the Day on their own.",
+      "Было (как заметил коллега)": "Before (spotted by a peer)",
+      "Так себе": "Needs work",
+      "Дата рождения": "Date of birth",
+      "Лучше": "Better",
+      "ДД.ММ.ГГГГ": "DD.MM.YYYY",
+      "Например, 03.04.1995": "Example: 03.04.1995",
+      "В верхнем поле не было синего фокуса и каретки: получалось 3 отличия вместо 2, сравнение было нечестным.": "The top field lacked focus ring and caret, creating 3 differences instead of 2 and making the comparison unfair.",
+      "Стало (фикс в тот же день)": "After (fixed the same day)",
+      "Оба поля в одинаковом фокусе с кареткой: отличаются ровно маска формата и иконка календаря.": "Both fields share the exact same focus ring and caret, isolating only the date mask and calendar button.",
+      "на хостинг и базу": "hosting and database",
+      "1 день": "1 day",
+      "от замечания коллеги до фикса в проде": "from peer critique to live fix",
+      "21 день": "21 days",
+      "пауза между показом доната": "cooldown on donation prompt",
+      "Решение 4 из 4": "Solution 4 of 4",
+      "Платформа Telegram и фидбэк-контур": "Telegram platform and feedback loop",
+      "Решил технические грабли Telegram Mini App и встроил игровой репорт ошибок, по которому правки уходят в прод за часы.": "Solved real Telegram Mini App quirks and built an in-app bug report loop that ships fixes in hours.",
+      "Многие пользователи не знают про Mini Apps и пишут боту текстом в чат. На iOS Telegram обрезал карточки шеринга, а после обновлений приложения у части людей ломались открытые сессии.": "Many users do not know about Mini Apps and message the bot in chat. On iOS, Telegram cropped share cards, and app updates broke active sessions for open clients.",
+      "На базе в 1 586 вопросов невозможно в одиночку отловить все неточности в формулировках и макетах.": "Across 1,586 questions, one person cannot catch every wording or wireframe nuance alone.",
+      "Сделал короткий видео-гайд прямо из живого интерфейса: он показывает, куда нажать, чтобы открыть тренажёр. Перевёл карточки шеринга на нативный формат фото Telegram, чтобы они не обрезались на iPhone, а тексты сделал гендерно-нейтральными.": "Created a short video guide captured straight from the live UI showing where to open the trainer. Switched share cards to native Telegram photo delivery so iPhone never crops them, and wrote gender-neutral share copy.",
+      "Добавил экран «Сообщить о проблеме» как в играх: он не сбрасывает текущий вопрос и сам прикладывает ответы, устройство и статистику по вопросу. А добровольный донат звёздами показывается только после 3-го теста и не чаще раза в 21 день.": "Added an in-game style Report Problem screen that keeps the question open and attaches user answers, device context, and question stats. Voluntary Star donations appear only after the 3rd quiz, at most once every 21 days.",
+      "Открытие Mini App": "Opening the Mini App",
+      "Короткий видео-гайд на старте и подсказка ещё до запуска бота": "Short video guide on start and an animated hint before launch",
+      "Пользователи писали боту в чат и терялись": "Users messaged the chat and got stuck",
+      "Шеринг на iOS": "iOS sharing",
+      "Нативная отправка карточек как фото и гендерно-нейтральный текст": "Native Telegram photo delivery and gender-neutral copy",
+      "Telegram обрезал карточку у отправителя на iPhone": "Telegram cropped the card for iPhone senders",
+      "Ошибки в вопросах": "Question bugs",
+      "Игровой репорт с полным контекстом и благодарностью после фикса": "In-app report with full context and thank-you message after fix",
+      "Люди молча закрывали спорный вопрос": "Users quietly left disputed questions",
+      "Кейс из лички": "Live DM critique",
+      "В тот же день выровнял оба поля, оставив ровно маску и календарь": "Same-day fix matched focus and caret, isolating only mask and calendar",
+      "В «плохом» поле даты не было фокуса и каретки": "Bad date field lacked focus ring and caret",
+      "Приложение стабильно работает на iOS, Android и десктопе за 0 ₽ на сервера, а дизайн-сообщество реально помогает полировать точность каждого макета.": "The app runs reliably across iOS, Android, and desktop at $0 server cost, while the design community actively polishes wireframe accuracy.",
+      "Живые метрики из продакшена": "Live production metrics",
+      "Сравнение первого замера (22 октября 2026) со свежей сводкой (5 декабря 2026) без единого рубля на рекламу.": "Comparing the Oct 22, 2026 baseline against live Dec 5, 2026 production numbers with $0 spent on ads.",
+      "Воронка активации": "Activation funnel",
+      "70% пришедших начинают отвечать, а 83% из них проходят 10+ вопросов (вместо 62% на старте).": "70% of arrivals start answering, and 83% of them complete 10+ questions (up from 62% at launch).",
+      "Живая активность": "Active usage",
+      "123 за месяц, 47 за неделю": "123 monthly, 47 weekly",
+      "28 человек занимались сегодня. Всего 10 011 ответов: из них 7 523 в темах Mini App, 1 281 в чате бота и 1 207 в разминке и повторениях.": "28 active today. 10,011 total answers: 7,523 in Mini App topics, 1,281 in bot chat, and 1,207 in warmups and reviews.",
+      "Слом «эффекта туннеля»": "Tunnel effect broken",
+      "2 → 120 в Figma": "2 → 120 in Figma",
+      "Вместо одной темы люди равномерно проходят UX, WCAG (131), Material 3 (121), HIG (118) и Автолейаут (120).": "Instead of one topic, users spread across UX, WCAG (131), Material 3 (121), HIG (118), and Auto Layout (120).",
+      "Живые сообщения от коллег-дизайнеров: от разбора деталей до честной поддержки.": "Real messages from fellow designers: from sharp UX critiques to warm support.",
+      "Коллега-дизайнер в личке": "Fellow designer in DMs",
+      "«В верхнем поле даты тогда тоже добавь синий фокус и каретку, иначе получается найди три отличия вместо двух: маска и календарь. Сделай продукт ещё точнее!»": "\"Add the blue focus ring and caret to the top date field too, otherwise it is spot-three-differences instead of two: mask and calendar. Make it even sharper!\"",
+      "Пофикшено в тот же день: выровнял оба поля, оставив ровно суть эвристики.": "Fixed the same day: matched both fields so only the heuristic difference remains.",
+      "Юрий Ульянцев, дизайн-сообщество": "Yuri Ulyantsev, design community",
+      "«Всё ещё смеюсь с кота из-за плоской головы, но приложуха годная»": "\"Still laughing at the flat-headed cat, but the app is genuinely good\"",
+      "Пиксельный кот Кегль стал самой запоминающейся деталью тренажёра.": "Pixel cat Kegle became the most memorable touchpoint in the trainer.",
+      "Пользователь про донат": "User on voluntary donations",
+      "«Я б задонатил. Но сам безработный»": "\"I would donate. But I am between jobs myself\"",
+      "Лучшее подтверждение, почему проект остаётся бесплатным и без рекламы навсегда.": "The best proof of why the trainer stays free and ad-free forever.",
+      "Опыт, который я получил": "The experience I gained",
+      "Полностью AI-native процесс без Figma меняет способ работы над продуктом. ИИ ускоряет рутину и выпуск правок, но качество продукта всё равно держится на методичности: диалоге с аудиторией, изучении первоисточников и проверке решений на живых данных.": "A fully AI-native workflow without Figma reshapes how you build. AI speeds up implementation and fixes, yet product quality still comes from methodical work: talking to users, studying primary sources, and testing decisions against live data.",
+      "Жёсткие ограничения сделали продукт сильнее. Бюджет 0 ₽ и особенности Telegram Mini App заставили отказаться от тяжёлой графики в пользу кодовых вайрфреймов, а от шумной геймификации в пользу ясной пользы.": "Hard constraints sharpened the product. A $0 budget and Telegram Mini App quirks pushed me toward code-rendered wireframes over heavy assets, and calm utility over noisy gamification.",
+      "Запущенный продукт учит скромности. Самые ценные инсайты пришли не из головы, а из живой аналитики (эффект туннеля на старте) и точных замечаний коллег-дизайнеров в личке.": "Shipping keeps you humble. The sharpest insights came not from assumptions, but from live product analytics (the first-session tunnel effect) and spot-on peer critiques in DMs.",
+      "Что бы я развивал дальше": "What I would build next",
+      "Возвращаемость через неделю и месяц": "Weekly and monthly retention",
+      "Отследить, какая доля новых пользователей после запуска «Маршрута дизайнера» и диагностики продолжает заниматься спустя 7 и 30 дней.": "Track what share of new users keep coming back 7 and 30 days after trying the Designer Roadmap and level check.",
+      "Короткие сценарные симуляции": "Interactive mini-simulations",
+      "Пойти дальше одиночных вопросов и добавить мини-кейсы: например, провести короткое интервью или починить форму с тёмными паттернами.": "Move beyond single questions into short scenarios like running a mini interview or fixing a dark-pattern checkout.",
+      "Английская версия тренажёра": "English localization",
+      "Контент и кодовые макеты уже структурированы так, что проект можно масштабировать на международное дизайн-сообщество.": "Content and code wireframes are already structured to scale to the global design community.",
+      // /case:ux
+      "UX-тренажёр в Telegram": "UX Trainer in Telegram",
+      "UX-тренажёр": "UX Trainer",
+      "Тренажёр по UX/UI и Figma в Telegram": "UX/UI and Figma trainer in Telegram",
+      "Бесплатный Telegram Mini App с 174 уроками, 8 интерактивными механиками и живой аудиторией: довёл идею от текстового квиза до продукта 2.0.": "Free Telegram Mini App with 174 lessons, 8 interactive mechanics, and real users: grew a text quiz experiment into a shipped v2.0 product.",
+      "Проблема: теорию по UX, гайдлайнам и Figma приходится собирать по десяткам разрозненных статей, а без регулярной практики знания выветриваются за неделю.": "Problem: UX, guideline, and Figma theory is scattered across dozens of articles, and without regular practice it fades in a week.",
+      "доходят до 10+ вопросов": "complete 10+ questions",
+      "ответов в продакшене": "live answers",
+      "на сервера и рекламу": "ad and server spend",
+      "доходят до 10+": "reach 10+ answers",
+      "ответов в проде": "live answers",
+      "на сервера": "server spend",
+      "Попробуй сам": "Try it live",
+      "Разберём?": "Let’s go?",
     };
     // Texts made of a number and a word
     const RULES = [[/^(\d+) (?:год|года|лет)$/, (_, n) => `${n} years old`]];
@@ -6305,6 +7095,88 @@
       } else g.fillRect(x, y, 2, Math.abs(flip) > 0.7 ? 2 : 1);
     }
 
+    /* ── UX Trainer: cozy winter night with snow-dusted pine trees and falling snow ── */
+    function uxWinterSky(set, P) {
+      const cols = ['#0f1d33', '#172c4a', '#213f66', '#315782', '#4c739c'].map(P),
+        r = rng(41);
+      for (let y = 0; y < PH; y++) {
+        const f = Math.min((y / 124) * (cols.length - 1), cols.length - 1.001),
+          i = f | 0;
+        for (let x = 0; x < PW; x++) set(x, y, dith(x, y, f - i) ? cols[i + 1] : cols[i]);
+      }
+      const s1 = P('#eef6ff'),
+        s2 = P('#9bb9d8');
+      for (let k = 0; k < 42; k++) {
+        const x = (r() * PW) | 0,
+          y = (r() * 88) | 0;
+        set(x, y, r() < 0.45 ? s1 : s2);
+      }
+      const mx = 248,
+        my = 34,
+        moon = P('#fff8e6'),
+        halo = P('#8fb3d6');
+      for (let y = my - 14; y <= my + 14; y++)
+        for (let x = mx - 14; x <= mx + 14; x++) {
+          const d = Math.hypot(x - mx, y - my);
+          if (d < 7) set(x, y, moon);
+          else if (d < 13 && dith(x, y, (1 - (d - 7) / 6) * 0.5)) set(x, y, halo);
+        }
+    }
+    function uxWinterHills(set, P) {
+      const far = P('#6d8eb0'),
+        mid = P('#a9c3dc'),
+        snow = P('#dce9f5'),
+        shade = P('#b7cfe4');
+      for (let x = 0; x < PW; x++) {
+        const yFar = (96 + 10 * Math.sin(x * 0.02 + 0.4) + 5 * Math.cos(x * 0.045)) | 0;
+        const yMid = (116 + 8 * Math.sin(x * 0.026 + 2.1) + 4 * Math.sin(x * 0.06)) | 0;
+        const yFront = (138 + 6 * Math.sin(x * 0.03 + 1.0)) | 0;
+        for (let y = yFar; y < PH; y++) set(x, y, far);
+        for (let y = yMid; y < PH; y++) set(x, y, y < yMid + 4 ? snow : mid);
+        for (let y = yFront; y < PH; y++) set(x, y, dith(x, y, Math.min(0.6, (y - yFront) / 36)) ? shade : snow);
+      }
+    }
+    function uxWinterPines(set, P) {
+      const dark = P('#16333c'),
+        mid = P('#1f4852'),
+        lit = P('#2c5e66'),
+        snow = P('#eef6ff'),
+        trunk = P('#4d3528'),
+        r = rng(53);
+      const drawPine = (cx, baseY, h, col) => {
+        for (let y = baseY - 4; y <= baseY; y++)
+          for (let x = cx - 1; x <= cx + 1; x++) set(x, y, trunk);
+        const tiers = 4;
+        for (let t = 0; t < tiers; t++) {
+          const topY = baseY - h + Math.round((t * h * 0.62) / tiers);
+          const th = Math.round(h * (0.34 + t * 0.08));
+          const maxW = Math.round(h * (0.16 + t * 0.085));
+          for (let dy = 0; dy < th; dy++) {
+            const halfW = Math.max(0, Math.round((dy / th) * maxW));
+            const y = topY + dy;
+            for (let dx = -halfW; dx <= halfW; dx++) {
+              const isSnow = dy < Math.max(2, th * 0.28) || (dy < th * 0.42 && Math.abs(dx) > halfW - 2);
+              set(cx + dx, y, isSnow ? snow : dx > 0 ? lit : col);
+            }
+          }
+        }
+      };
+      const trees = [];
+      for (let k = 0; k < 26; k++) {
+        const x = 6 + ((k * 13 + r() * 8) | 0) % (PW - 12);
+        const y = (122 + r() * 44) | 0;
+        const h = (18 + ((y - 120) / 44) * 26 + r() * 8) | 0;
+        trees.push([x, y, h, y < 140 ? dark : mid]);
+      }
+      trees.sort((a, b) => a[1] - b[1]);
+      for (const [x, y, h, col] of trees) drawPine(x, y, h, col);
+    }
+    function pxSnow(g, p) {
+      g.fillStyle = p.s > 2 ? '#eef6ff' : '#b7d4ee';
+      const s = Math.max(2, Math.round(p.s));
+      g.fillRect(p.x | 0, p.y | 0, s, s);
+    }
+
     const KINDS = {
       char: {
         paint: [pxSky, pxFuji, pxMist, pxHills, pxPagoda, pxSlope, pxTree],
@@ -6334,6 +7206,11 @@
         focus: '58% 50%', // the arch and the needle stay in view on a tall phone
         // A few gulls gliding over the water, slowly, at their own heights
         fall: { draw: pxGull, per: 300000, max: 5, min: 3, wind: 0.7, sink: 0, fly: true },
+      },
+      ux: {
+        paint: [uxWinterSky, uxWinterHills, uxWinterPines],
+        focus: '50% 55%',
+        fall: { draw: pxSnow, per: 48000, max: 32, min: 14, wind: 0.45, sink: 0.65 },
       },
       side: {
         paint: [campSky, campForest, campGround, campTent, campBoard, campFire, campFlameStill],
@@ -6599,8 +7476,13 @@
   /* ── Covers: the objects image over its background (see .cover-art); under it the card keeps
      the same graphite (--under) ── */
   const coverArt = (id, cls = '') =>
-    `<img class="${cls} cover-art" src="img/cover-${id}.webp" ` +
-    `style="background-image:url(img/cover-${id}-bg.webp)" alt="">`;
+    id === 'ux'
+      ? `<div class="${cls} cover-art ux-cover" aria-hidden="true"><div class="ux-cover-stage"><div class="ux-belly-scene">` +
+        `<div class="ux-belly-screen"><img src="img/ux-trainer/proto-home.png" alt="" /><i class="ux-belly-island"></i></div>` +
+        `<img class="ux-belly-cat" src="img/ux-trainer/kegl-belly.png" alt="" />` +
+        `</div></div></div>`
+      : `<img class="${cls} cover-art" src="img/cover-${id}.webp" ` +
+        `style="background-image:url(img/cover-${id}-bg.webp)" alt="">`;
 
   /* ── Data ── */
   const QUESTS = [
@@ -6631,6 +7513,31 @@
       open: true,
       // The cover's fan folds into the live prototype in the head of the case (see .fan)
       live: true,
+    },
+    {
+      id: 'ux',
+      title: 'UX-тренажёр в Telegram',
+      area: 'EdTech',
+      year: '2026',
+      st: 'Готов',
+      name: 'UX-тренажёр',
+      what: 'Тренажёр по UX/UI и Figma в Telegram',
+      logo: 24,
+      icon: ['spark', 3],
+      sub: 'Бесплатный Telegram Mini App с 174 уроками, 8 интерактивными механиками и живой аудиторией: довёл идею от текстового квиза до продукта 2.0.',
+      facts: [
+        ['83%', 'доходят до 10+ вопросов'],
+        ['10 011', 'ответов в продакшене'],
+        ['0 ₽', 'на сервера и рекламу'],
+      ],
+      stats: [
+        ['83%', 'доходят до 10+'],
+        ['10 011', 'ответов в проде'],
+        ['0 ₽', 'на сервера'],
+      ],
+      problem: 'Проблема: теорию по UX, гайдлайнам и Figma приходится собирать по десяткам разрозненных статей, а без регулярной практики знания выветриваются за неделю.',
+      open: true,
+      liveUx: true,
     },
     {
       id: 'vpn',
@@ -6674,16 +7581,6 @@
     },
   ];
   const SIDE = [
-    [
-      'kegl',
-      'UX-тренажёр',
-      'Тесты по UX и UI в Telegram, для дизайн-сообщества',
-      [
-        ['Бот', 'https://t.me/uxuitrainer_bot', 1],
-        ['GitHub', 'https://github.com/cybertatar/uxuieducationminiapp'],
-        ['Instagram', 'https://www.instagram.com/p/DesDduPEYEN/'],
-      ],
-    ],
     [
       'ytm',
       'Таймкоды YT Music',
@@ -7260,7 +8157,7 @@
     // The head of the case, as .head-cover sets it: clamp(280px, 56.25vw, 62vh). With a live
     // prototype it is nearly a screen tall, so the grown phone is big enough to use (set inline)
     HEAD = (q) =>
-      q && q.live
+      q && (q.live || q.liveUx)
         ? Math.max(560, Math.min(innerHeight * 0.9, 1000))
         : Math.max(280, Math.min(innerWidth * 0.5625, innerHeight * 0.62));
   const GO = 'cubic-bezier(0.5, 0, 0.8, 0.4)',
@@ -7290,14 +8187,47 @@
   // The cover lifted out of its card grows into the head of the case
   function dive(src, h) {
     const b = src.getBoundingClientRect(),
-      c = src.cloneNode();
+      c = src.cloneNode(true);
     // Only the cover's own look: the classes of its place (hidden off the phone card) stay behind
-    c.className = 'cover-art dive';
+    const isUx = src.classList.contains('ux-cover');
+    c.className = isUx ? 'cover-art ux-cover dive' : 'cover-art dive';
     document.body.append(c);
     src.style.visibility = 'hidden';
     const from = { left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', height: b.height + 'px' },
       to = { left: '0px', top: '0px', width: innerWidth + 'px', height: h + 'px' };
-    return [c, c.animate([from, to], { duration: DIVE_MS, easing: GROW, fill: 'both' })];
+    if (!isUx) return [c, [c.animate([from, to], { duration: DIVE_MS, easing: GROW, fill: 'both' })]];
+    // Zero-jank GPU-only full plunge into the mini pixel Kegle (29.1% 40.2%):
+    // 1) Pure translate3d + scale on the clone (ZERO left/top/width/height reflow)
+    // 2) Plunge all the way into mini Kegle's dark body (scale 1 -> 11) so the viewport naturally enters #111113
+    const scene = c.querySelector('.ux-belly-scene');
+    const ms = 760;
+    c.style.width = innerWidth + 'px';
+    c.style.height = h + 'px';
+    const sx = b.width / innerWidth,
+      sy = b.height / h;
+    const aExpand = c.animate(
+      [
+        { transform: `translate3d(${b.left}px, ${b.top}px, 0) scale(${sx}, ${sy})` },
+        { transform: 'translate3d(0, 0, 0) scale(1, 1)' },
+      ],
+      { duration: ms, easing: 'cubic-bezier(0.32, 0, 0.2, 1)', fill: 'both' },
+    );
+    const aZoom = scene.animate(
+      [
+        { transform: 'translate3d(-50%, 0, 0) scale(1)' },
+        { transform: 'translate3d(-50%, 0, 0) scale(7.5)' },
+      ],
+      { duration: ms, easing: 'cubic-bezier(0.38, 0, 0.22, 1)', fill: 'both' },
+    );
+    const aFade = c.animate(
+      [
+        { opacity: 1, offset: 0 },
+        { opacity: 1, offset: 0.8 },
+        { opacity: 0, offset: 1 },
+      ],
+      { duration: ms, easing: 'ease-out', fill: 'both' },
+    );
+    return [c, [aExpand, aZoom, aFade]];
   }
 
   // What flies past the camera: the top bar and the panes of this tab; on a phone, the cards
@@ -7310,17 +8240,88 @@
     return [document.querySelector('.menu .top'), ...near];
   }
 
+  let liveUxEl = null,
+    fitLiveUx = null,
+    mountLiveUxFrame = null;
+  function showLiveUx(show) {
+    if (!show) {
+      if (liveUxEl) liveUxEl.hidden = true;
+      return;
+    }
+    if (!liveUxEl) {
+      liveUxEl = document.createElement('div');
+      liveUxEl.className = 'live-ux';
+      liveUxEl.innerHTML =
+        `<div class="live-ux-stage">` +
+        `<div class="live-ux-wrap"><div class="ph"><img class="body" src="img/iphone-17-pro.webp" alt="" />` +
+        `<div class="screen"><img class="live-ux-poster" src="img/ux-trainer/proto-home.png" alt="" /></div></div>` +
+        `<span class="live-ux-tag">Попробуй сам</span></div></div>`;
+      phead.append(liveUxEl);
+      const tag = liveUxEl.querySelector('.live-ux-tag');
+      const scr = liveUxEl.querySelector('.live-ux-wrap .screen');
+      fitLiveUx = () => {
+        if (!scr.clientWidth) return;
+        const s = scr.clientWidth / 390;
+        scr.style.setProperty('--ux-s', String(s));
+        scr.style.setProperty('--ux-h', `${scr.clientHeight / s}px`);
+      };
+      mountLiveUxFrame = () => {
+        if (scr.querySelector('iframe')) return;
+        const f = document.createElement('iframe');
+        f.src = 'live/ux-trainer/index.html?v=2';
+        f.title = 'UX-тренажёр';
+        scr.append(f);
+        fitLiveUx();
+      };
+      new ResizeObserver(fitLiveUx).observe(scr);
+      liveUxEl.addEventListener('pointerdown', () => tag.classList.add('hide'), { passive: true });
+    }
+    liveUxEl.hidden = false;
+    requestAnimationFrame(() => fitLiveUx && fitLiveUx());
+  }
+
+  // Zero-jank fly-out from the exact same mini pixel Kegle (18% 20%):
+  // animates ONLY the lightweight poster image, then mounts the interactive iframe AFTER landing!
+  function foldUx(instant = false) {
+    if (!liveUxEl || liveUxEl.hidden) return [];
+    const stage = liveUxEl.querySelector('.live-ux-stage');
+    if (instant || reduceMotion.matches) {
+      liveUxEl.classList.add('on');
+      if (mountLiveUxFrame) mountLiveUxFrame();
+      return [];
+    }
+    liveUxEl.classList.remove('on');
+    const aOut = stage.animate(
+      [
+        { transform: 'scale(3.8)', opacity: 0 },
+        { transform: 'scale(2.5)', opacity: 1, offset: 0.26 },
+        { transform: 'scale(1)', opacity: 1, offset: 1 },
+      ],
+      { duration: 780, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' },
+    );
+    aOut.finished.then(() => {
+      if (liveUxEl && !liveUxEl.hidden) {
+        liveUxEl.classList.add('on');
+        if (mountLiveUxFrame) mountLiveUxFrame();
+      }
+    }, () => {});
+    return [aOut];
+  }
+
   function fillCase(q) {
     // Two text nodes, so the word «Квест:» is translated on its own
     document.getElementById('where').replaceChildren('Квест:', ' ' + q.title.split(' ')[0]);
     document.getElementById('pregion').innerHTML = tags(q);
     document.getElementById('ptitle').textContent = q.title;
-    // A live head draws the cover's objects itself (the fan), the picture keeps the background
-    pcover.src = q.live ? BLANK : `img/cover-${q.id}.webp`;
-    pcover.style.backgroundImage = `url(img/cover-${q.id}-bg.webp)`;
-    pcover.style.height = q.live ? HEAD(q) + 'px' : '';
+    document.querySelectorAll('.case-slot').forEach((el) => (el.hidden = el.dataset.case !== q.id));
+    caseBody.setCase(q.id);
+    // A live head draws the cover's objects itself (the fan or live Mini App), the picture keeps the background
+    pcover.src = q.live || q.liveUx ? BLANK : `img/cover-${q.id}.webp`;
+    pcover.style.backgroundImage = `url(${q.id === 'ux' ? 'img/cover-ux-bg.svg' : `img/cover-${q.id}-bg.webp`})`;
+    pcover.style.height = q.live || q.liveUx ? HEAD(q) + 'px' : '';
     if (q.live) placeFan(HEAD(q));
     else if (fan) fan.el.hidden = true;
+    showLiveUx(!!q.liveUx);
   }
 
   /* ── The live head: the cover's fan as phones, folding into the PSB prototype (see .fan) ── */
@@ -7648,12 +8649,12 @@
     if (q.live) loadLive();
     address.open(q);
     if (!reduceMotion.matches && !instant) {
-      const [clone, grow] = dive(src, HEAD(q)),
+      const [clone, diveAnims] = dive(src, HEAD(q)),
         [v, fade] = veil();
       Object.assign(t, { clone, veil: v });
-      trip.anims = [grow, fade, ...flyOut(panesOf(views[cur()], card), DIVE_MS)];
+      trip.anims = [...diveAnims, fade, ...flyOut(panesOf(views[cur()], card), q.liveUx ? 760 : DIVE_MS)];
       if (card)
-        trip.anims.push(card.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OUT_MS / 2, endDelay: DIVE_MS - OUT_MS / 2, fill: 'both' }));
+        trip.anims.push(card.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OUT_MS / 2, endDelay: (q.liveUx ? 760 : DIVE_MS) - OUT_MS / 2, fill: 'both' }));
     }
     document.body.classList.add('flying');
     // The case page lies under the growing cover; the veil is no longer needed over it
@@ -7663,14 +8664,17 @@
         window.scrollTo(0, 0);
         caseBody.spy();
         if (t.veil) t.veil.style.visibility = 'hidden';
+        if (q.liveUx && trip === t && !instant) t.foldUx = foldUx(false);
       },
-      t.anims.length ? LAND_AT : 0,
+      t.anims.length ? (q.liveUx ? 600 : LAND_AT) : 0,
     );
+    if (q.liveUx) setTimeout(() => fitLiveUx && fitLiveUx(), 50);
     Promise.all(t.anims.map((a) => a.finished)).then(() => {
       document.body.classList.remove('flying');
       // The head now shows the very same cover: the lifted one can go out of sight
       if (t.clone) t.clone.style.visibility = 'hidden';
       if (q.live && trip === t) t.fold = fold();
+      if (q.liveUx && trip === t && !t.foldUx) t.foldUx = foldUx(instant);
       // Focus moves for the keyboard, without lighting the button up after a click
       document.getElementById('back').focus({ preventScroll: true, focusVisible: false });
     });
@@ -7704,6 +8708,7 @@
     const done = () => {
       t.anims.forEach((a) => a.cancel());
       if (t.fold) t.fold.forEach((a) => a.cancel());
+      if (t.foldUx) t.foldUx.forEach((a) => a.cancel());
       if (t.clone) t.clone.remove();
       if (t.veil) t.veil.remove();
       t.src.style.visibility = '';
@@ -7723,11 +8728,13 @@
     // the cover goes back once all is done
     // The app gives way to its poster first, so the phone folds with one screen on it
     if (t.fold) fan.live.classList.remove('on'), fan.tag.classList.remove('out');
+    if (t.foldUx && liveUxEl) liveUxEl.classList.remove('on');
+    const foldAnims = t.fold || t.foldUx;
     if (t.anims.length)
-      Promise.all([scrollUp(), new Promise((r) => setTimeout(r, t.fold ? APP_FADE_MS : LEAVE_MS))])
-        .then(() => unfold(t.fold))
+      Promise.all([scrollUp(), new Promise((r) => setTimeout(r, foldAnims ? APP_FADE_MS : LEAVE_MS))])
+        .then(() => unfold(foldAnims))
         .then(back);
-    else unfold(t.fold).then(back);
+    else unfold(foldAnims).then(back);
   }
   document.getElementById('back').addEventListener('click', () => address.leave());
 
@@ -7778,15 +8785,28 @@
     // The rail lives in the body: the case rises in with a transform, which would pin a fixed
     // rail to the case instead of the screen. The lit tick is the last chapter whose top has
     // passed the middle of the screen; above the first one (on the cover) the rail stays away
-    const rail = document.querySelector('.rail');
-    document.body.append(rail);
-    const railLinks = [...rail.querySelectorAll('a')];
-    const chapters = railLinks.map((a) => document.querySelector(a.hash));
+    const allRails = [...document.querySelectorAll('.rail')];
+    allRails.forEach((r) => document.body.append(r));
+    let rail = allRails[0];
+    let railLinks = [...rail.querySelectorAll('a')];
+    let chapters = railLinks.map((a) => document.querySelector(a.hash));
     // Narrower than the rail's room, the quest chip names the chapter in view and opens the list
     const toc = document.getElementById('toc'),
       tocName = document.getElementById('toc-name'),
       tocBar = document.getElementById('toc-bar'),
       where = document.getElementById('where');
+    function setCase(id) {
+      allRails.forEach((r) => {
+        const match = (r.dataset.rail || 'psb') === id;
+        r.hidden = !match;
+        if (!match) r.classList.remove('open');
+        if (match) rail = r;
+      });
+      railLinks = [...rail.querySelectorAll('a')];
+      chapters = railLinks.map((a) => document.querySelector(a.hash));
+      toc.setAttribute('aria-expanded', 'false');
+    }
+    setCase('psb');
     const spy = () => {
       if (!document.body.classList.contains('playing')) return;
       const line = innerHeight / 2;
@@ -7814,12 +8834,14 @@
     const closeSheet = () => rail.classList.contains('open') && (sheet(false), toc.focus(), true);
     addEventListener('scroll', spy, { passive: true });
     // The problem cards in the overview and the rail lead to their chapter, smoothly
-    railLinks.forEach((a) =>
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        sheet(false);
-        document.querySelector(a.hash).scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-      }),
+    allRails.forEach((r) =>
+      r.querySelectorAll('a').forEach((a) =>
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          sheet(false);
+          document.querySelector(a.hash)?.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        }),
+      ),
     );
     document.querySelectorAll('.qc').forEach((a) =>
       a.addEventListener('click', (e) => {
@@ -7827,6 +8849,26 @@
         document.querySelector(a.hash).scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
       }),
     );
+
+    // Key screens carousels: arrows scroll one phone at a time and grey out at the ends
+    document.querySelectorAll('[data-car]').forEach((car) => {
+      const track = car.querySelector('[data-car-track]'),
+        prev = car.querySelector('[data-car-prev]'),
+        next = car.querySelector('[data-car-next]');
+      const step = () => {
+        const f = track.querySelector('figure');
+        return f ? f.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 16) : 240;
+      };
+      const sync = () => {
+        prev.disabled = track.scrollLeft < 4;
+        next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+      };
+      prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
+      next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
+      track.addEventListener('scroll', sync, { passive: true });
+      new ResizeObserver(sync).observe(track);
+      sync();
+    });
 
     // Films: the source follows the language; a playing one keeps its place
     const films = [...document.querySelectorAll('video.talk')];
@@ -8296,7 +9338,7 @@
       [...films, ...loops].forEach((v) => v.pause());
       sheet(false);
     }
-    return { spy, filmsLang, stop, closeSheet };
+    return { spy, filmsLang, stop, closeSheet, setCase };
   })();
   document.getElementById('back').addEventListener('click', caseBody.stop);
   addEventListener('keydown', (e) => e.key === 'Escape' && caseBody.stop());
