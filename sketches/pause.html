@@ -8430,7 +8430,11 @@
     pcover.style.backgroundImage = `url(${q.id === 'ux' ? 'img/cover-ux-bg.svg' : `img/cover-${q.id}-bg.webp`})`;
     pcover.style.height = q.live || q.liveUx ? HEAD(q) + 'px' : '';
     if (q.live) placeFan(HEAD(q));
-    else if (fan) fan.el.hidden = true;
+    else if (fan) {
+      fan.el.hidden = true;
+      fan.tag.hidden = true;
+      fan.tag.classList.remove('out');
+    }
     showLiveUx(!!q.liveUx);
     const ready = QUESTS.filter((x) => x.open);
     const next = ready.length > 1 ? ready[(ready.findIndex((x) => x.id === q.id) + 1) % ready.length] : null;
@@ -8584,6 +8588,7 @@
       cy = (h - fh) / 2 + (fh * 150) / 1080,
       k = (fw * 360) / 1920 / pw;
     f.el.hidden = false;
+    f.tag.hidden = false;
     Object.assign(f.live.style, { left: x + 'px', top: y + 'px', width: pw + 'px' });
     f.from = `translate(${cx - x}px, ${cy - y}px) scale(${k})`;
     f.live.style.transform = f.from;
