@@ -52,9 +52,13 @@ const phoneOf = (src, alt) => phone(`<img src="${src}" alt="${L(alt)}" loading="
 /* ── Overview ── */
 // Who, what kind of project and with what: a card beside the intro, a row each
 function about(a) {
+  const project = t(
+    a.project.map((x) => (typeof x === 'object' ? x.ru : x)).join(', '),
+    a.project.map((x) => (typeof x === 'object' ? x.en : x)).join(', '),
+  );
   return `<aside class="box about">
     <div>${kicker(t('Отряд', 'Party'))}<p class="team"><span class="ava"><img src="img/tools/team-swordsman.svg" alt="" /><img src="img/tools/team-mage.svg" alt="" /></span>${L(a.team)}</p></div>
-    <div>${kicker(t('Проект', 'Project'))}<p>${a.project.map((x) => L(x)).join(', ')}</p></div>
+    <div>${kicker(t('Проект', 'Project'))}<p>${L(project)}</p></div>
     <div>${kicker(t('Инструменты', 'Tools'))}<p class="tools">${a.tools
       .map(([icon, name]) => `<span><img src="img/tools/${icon}.svg" alt="" />${L(name)}</span>`)
       .join('')}</p></div>

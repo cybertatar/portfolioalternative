@@ -21,6 +21,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+<link rel="preload" as="image" href="img/ux-trainer/proto-home.png" />
 <!-- The language is decided before the first paint: ?lang=ru|en in the address, then the reader's
      own earlier choice, then the browser (Russian for a Russian browser, English for any other).
      No redirect: the page stays where it is and the switch in the top bar is always one tap away -->
@@ -1638,6 +1639,20 @@
     gap: var(--s3);
     pointer-events: none;
   }
+  .hud::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    height: 92px;
+    background: linear-gradient(to bottom, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 58%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .hud.scrim::before {
+    opacity: 1;
+  }
   .hud > * {
     pointer-events: auto;
   }
@@ -1975,7 +1990,7 @@
   }
   .reading {
     background: var(--bg);
-    padding-block: var(--s7) calc(2 * var(--s7));
+    padding-block: var(--s7) calc(3 * var(--s7));
     padding-left: max(var(--gap), env(safe-area-inset-left, 0px));
     padding-right: max(var(--gap), env(safe-area-inset-right, 0px));
   }
@@ -1991,7 +2006,7 @@
     min-width: 0;
   }
   .ch {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 96px;
   }
   .ch + .ch {
     margin-top: calc(2 * var(--s7));
@@ -2081,6 +2096,44 @@
   }
   .case-slot[hidden] {
     display: none;
+  }
+  .case-foot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    margin-top: calc(2 * var(--s7));
+  }
+  .case-foot .box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+    padding: var(--pad);
+    border-radius: var(--r);
+    background: var(--fill);
+  }
+  .case-foot .kick {
+    margin: 0;
+    font: 700 var(--fs-px)/1 var(--pixel);
+    color: var(--ink-3);
+  }
+  .case-foot h2 {
+    margin: 0;
+    font-size: var(--fs-h3);
+    line-height: 1.2;
+  }
+  .case-foot p:not(.kick) {
+    margin: 0;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .case-foot .links {
+    margin-top: auto;
+    padding-top: var(--s3);
+  }
+  @media (max-width: 860px) {
+    .case-foot {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .var-text {
     display: grid;
@@ -2467,7 +2520,14 @@
     transform-origin: 0 0;
     border: 0;
     display: block;
-    background: #111113;
+    background: transparent;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .live-ux-wrap iframe.ready {
+    opacity: 1;
+    pointer-events: auto;
   }
   .live-ux-tag {
     position: absolute;
@@ -4946,6 +5006,27 @@
 </div>
 <!-- /case:ux -->
       </div>
+      <section class="ch case-foot" id="case-foot" aria-label="Дальше">
+        <div class="box case-foot-next">
+          <p class="kick">Следующий квест</p>
+          <h2 id="case-next-title">UX-тренажёр в Telegram</h2>
+          <p id="case-next-sub"></p>
+          <div class="links">
+            <button class="btn gold" id="case-next-btn" type="button">Открыть кейс</button>
+            <button class="btn" id="case-all-btn" type="button">Все квесты</button>
+          </div>
+        </div>
+        <div class="box case-foot-cta">
+          <p class="kick">Связаться</p>
+          <h2>Открыт к предложениям</h2>
+          <p>Ищу сильную продуктовую команду. Отвечаю быстро в Telegram и на почте.</p>
+          <div class="links">
+            <a class="btn gold" href="https://t.me/everlastinghate" target="_blank" rel="noopener">Написать в Telegram</a>
+            <a class="btn" href="mailto:tyncherovmail@icloud.com">Почта</a>
+            <a class="btn" href="https://drive.google.com/file/d/11vO83R-9Hb4MdFNkJu7AgpX5DhHYQB7c/view?usp=sharing" data-href-ru="https://drive.google.com/file/d/11vO83R-9Hb4MdFNkJu7AgpX5DhHYQB7c/view?usp=sharing" data-href-en="https://drive.google.com/file/d/1a_5JcAn-GW_A2lrgnj7G29yqhxCzMWIo/view?usp=sharing" target="_blank" rel="noopener">CV</a>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 </div>
@@ -5392,6 +5473,12 @@
       'Интернет-магазин одежды для ателье': 'A tailoring studio’s online store',
       'В эти края пути нет. Кейс под NDA.': 'There is no road to these lands. This case is under NDA.',
       'Открыть кейс': 'Open case',
+      'Следующий квест': 'Next quest',
+      'Все квесты': 'All quests',
+      'Связаться': 'Get in touch',
+      'Почта': 'Email',
+      'Ищу сильную продуктовую команду. Отвечаю быстро в Telegram и на почте.':
+        'Looking for a strong product team. Quick to reply on Telegram and by email.',
       'Пока закрыт': 'Locked for now',
       'Переключать квесты': 'Switch quests',
       // Side quests
@@ -5460,9 +5547,7 @@
       "Отряд": "Party",
       "2 продуктовых дизайнера": "2 product designers",
       "Проект": "Project",
-      "Финтех": "Fintech",
-      "Мобильное приложение": "Mobile app",
-      "Концепт 2026": "Concept 2026",
+      "Финтех, B2C, Мобильное приложение, Концепт 2026": "Fintech, B2C, Mobile app, Concept 2026",
       "Инструменты": "Tools",
       "Проблемы и решения": "Problems and solutions",
       "Экраны рабочего прототипа, на котором проходил юзабилити-тест: каждый открывает свой сценарий, а внутри всё приложение целиком.": "Screens of the working prototype we ran the usability test on: each opens its own flow, and the whole app is inside.",
@@ -8271,6 +8356,26 @@
         const f = document.createElement('iframe');
         f.src = 'live/ux-trainer/index.html?v=2';
         f.title = 'UX-тренажёр';
+        const reveal = () => {
+          let tries = 0;
+          const check = () => {
+            try {
+              const doc = f.contentDocument;
+              const root = doc && doc.getElementById('root');
+              if (root && root.childElementCount > 0) {
+                requestAnimationFrame(() => f.classList.add('ready'));
+                return;
+              }
+            } catch {
+              setTimeout(() => f.classList.add('ready'), 250);
+              return;
+            }
+            if (++tries < 40) setTimeout(check, 50);
+            else f.classList.add('ready');
+          };
+          check();
+        };
+        f.addEventListener('load', reveal, { once: true });
         scr.append(f);
         fitLiveUx();
       };
@@ -8314,7 +8419,11 @@
     document.getElementById('where').replaceChildren('Квест:', ' ' + q.title.split(' ')[0]);
     document.getElementById('pregion').innerHTML = tags(q);
     document.getElementById('ptitle').textContent = q.title;
-    document.querySelectorAll('.case-slot').forEach((el) => (el.hidden = el.dataset.case !== q.id));
+    document.querySelectorAll('.case-slot').forEach((el) => {
+      const active = el.dataset.case === q.id;
+      el.hidden = !active;
+      if (active) el.querySelectorAll('img[loading="lazy"]').forEach((img) => (img.loading = 'eager'));
+    });
     caseBody.setCase(q.id);
     // A live head draws the cover's objects itself (the fan or live Mini App), the picture keeps the background
     pcover.src = q.live || q.liveUx ? BLANK : `img/cover-${q.id}.webp`;
@@ -8323,6 +8432,17 @@
     if (q.live) placeFan(HEAD(q));
     else if (fan) fan.el.hidden = true;
     showLiveUx(!!q.liveUx);
+    const ready = QUESTS.filter((x) => x.open);
+    const next = ready.length > 1 ? ready[(ready.findIndex((x) => x.id === q.id) + 1) % ready.length] : null;
+    const nextBox = document.querySelector('.case-foot-next');
+    if (nextBox) {
+      nextBox.hidden = !next;
+      if (next) {
+        document.getElementById('case-next-title').textContent = next.title;
+        document.getElementById('case-next-sub').textContent = next.sub;
+        document.getElementById('case-next-btn').dataset.nextId = next.id;
+      }
+    }
   }
 
   /* ── The live head: the cover's fan as phones, folding into the PSB prototype (see .fan) ── */
@@ -8712,7 +8832,7 @@
       if (t.foldUx) t.foldUx.forEach((a) => a.cancel());
       if (t.clone) t.clone.remove();
       if (t.veil) t.veil.remove();
-      t.src.style.visibility = '';
+      if (t.src) t.src.style.visibility = '';
       document.body.classList.remove('flying');
       trip = null;
       if (t.back && t.back.focus) t.back.focus({ preventScroll: true });
@@ -8738,6 +8858,31 @@
     else unfold(foldAnims).then(back);
   }
   document.getElementById('back').addEventListener('click', () => address.leave());
+  document.getElementById('case-all-btn').addEventListener('click', () => address.leave());
+  document.getElementById('case-next-btn').addEventListener('click', (e) => {
+    const nextId = e.currentTarget.dataset.nextId;
+    const ni = QUESTS.findIndex((x) => x.id === nextId && x.open);
+    if (ni < 0 || document.body.classList.contains('flying')) return;
+    const nq = QUESTS[ni];
+    if (trip) {
+      trip.anims.forEach((a) => a.cancel());
+      if (trip.fold) trip.fold.forEach((a) => a.cancel());
+      if (trip.foldUx) trip.foldUx.forEach((a) => a.cancel());
+      if (trip.clone) trip.clone.remove();
+      if (trip.veil) trip.veil.remove();
+      if (trip.src) trip.src.style.visibility = '';
+      trip = { sel: ni, scroll: 0, back: trip.back, src: null, clone: null, veil: null, anims: [], fold: null, foldUx: null };
+    }
+    sel = ni;
+    fillCase(nq);
+    if (nq.live) loadLive();
+    address.open(nq);
+    window.scrollTo(0, 0);
+    caseBody.spy();
+    if (nq.live && trip) trip.fold = fold();
+    if (nq.liveUx && trip) trip.foldUx = foldUx(true);
+    document.getElementById('back').focus({ preventScroll: true, focusVisible: false });
+  });
 
   addEventListener('keydown', (e) => {
     if (document.body.classList.contains('playing')) {
@@ -8795,7 +8940,8 @@
     const toc = document.getElementById('toc'),
       tocName = document.getElementById('toc-name'),
       tocBar = document.getElementById('toc-bar'),
-      where = document.getElementById('where');
+      where = document.getElementById('where'),
+      hud = document.querySelector('.hud');
     function setCase(id) {
       allRails.forEach((r) => {
         const match = (r.dataset.rail || 'psb') === id;
@@ -8815,6 +8961,7 @@
       chapters.forEach((c, i) => c && c.getBoundingClientRect().top <= line && (on = i));
       railLinks.forEach((a, i) => a.classList.toggle('on', i === on));
       rail.classList.toggle('off', on < 0);
+      if (hud) hud.classList.toggle('scrim', on >= 0);
       // The name changes only when it differs: every change wakes the typograph
       const name = on < 0 ? where.textContent : railLinks[on].querySelector('span').textContent;
       if (tocName.textContent !== name) tocName.textContent = name;
@@ -8891,12 +9038,11 @@
     // The CV opens in the page's language: two PDFs on the owner's Google Drive (tools/cv). The
     // language switches in place, without a reload, so the link is set on load and again at
     // the moment of the click (a middle click and a long press read it too)
-    const cv = document.getElementById('cv');
-    const cvLang = () => (cv.href = cv.dataset[i18n.isEn() ? 'hrefEn' : 'hrefRu']);
-    if (cv) {
+    document.querySelectorAll('[data-href-ru]').forEach((cv) => {
+      const cvLang = () => (cv.href = cv.dataset[i18n.isEn() ? 'hrefEn' : 'hrefRu']);
       cvLang();
       ['pointerdown', 'focus', 'click'].forEach((t) => cv.addEventListener(t, cvLang));
-    }
+    });
 
     // The walkthrough loops only while it is seen
     // A picture of «Как мы работали» that is not the one shown stands still too
